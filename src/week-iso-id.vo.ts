@@ -24,7 +24,6 @@ export const WeekIsoId = v.pipe(
 
     return week <= (weeksInYear ?? 0);
   }, WeekIsoIdError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("WeekIsoId"),
 );
 

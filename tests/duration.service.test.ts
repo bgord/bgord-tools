@@ -140,6 +140,7 @@ describe("Duration", () => {
 
     expect(a.isLongerThan(b)).toEqual(true);
     expect(a.isLongerThan(a)).toEqual(false);
+    expect(b.isLongerThan(a)).toEqual(false);
   });
 
   test("isShorterThan", () => {
@@ -148,6 +149,7 @@ describe("Duration", () => {
 
     expect(a.isShorterThan(b)).toEqual(true);
     expect(a.isShorterThan(a)).toEqual(false);
+    expect(b.isShorterThan(a)).toEqual(false);
   });
 
   test("toAbsolute", () => {

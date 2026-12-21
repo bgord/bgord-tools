@@ -9,7 +9,6 @@ export const HourValue = v.pipe(
   v.integer(HourValueError.Type),
   v.minValue(HourValueConstraints.min, HourValueError.Invalid),
   v.maxValue(HourValueConstraints.max, HourValueError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("HourValue"),
 );
 

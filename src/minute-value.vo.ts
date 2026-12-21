@@ -9,7 +9,6 @@ export const MinuteValue = v.pipe(
   v.integer(MinuteValueError.Type),
   v.minValue(MinuteValueConstraints.min, MinuteValueError.Invalid),
   v.maxValue(MinuteValueConstraints.max, MinuteValueError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("MinuteValue"),
 );
 

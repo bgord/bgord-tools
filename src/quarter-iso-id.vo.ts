@@ -8,7 +8,6 @@ const QUARTER_ISO_ID_CHARS_WHITELIST = /^[0-9]{4}-Q[1-4]$/;
 export const QuarterIsoId = v.pipe(
   v.string(QuarterIsoIdError.Type),
   v.regex(QUARTER_ISO_ID_CHARS_WHITELIST, QuarterIsoIdError.BadChars),
-  // Stryker disable next-line StringLiteral
   v.brand("QuarterIsoId"),
 );
 

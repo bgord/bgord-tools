@@ -23,16 +23,9 @@ export class PackageVersion {
   }
 
   private compareTo(another: PackageVersion): -1 | 0 | 1 {
-    if (this.major > another.major) return 1;
-    if (this.major < another.major) return -1;
+    const difference = this.major - another.major || this.minor - another.minor || this.patch - another.patch;
 
-    if (this.minor > another.minor) return 1;
-    if (this.minor < another.minor) return -1;
-
-    if (this.patch > another.patch) return 1;
-    if (this.patch < another.patch) return -1;
-
-    return 0;
+    return Math.sign(difference) as -1 | 0 | 1;
   }
 
   equals(another: PackageVersion): boolean {

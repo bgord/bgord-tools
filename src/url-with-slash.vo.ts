@@ -10,7 +10,6 @@ export const UrlWithSlash = v.pipe(
   v.string(UrlWithSlashError.Type),
   v.url(UrlWithSlashError.Invalid),
   v.endsWith("/", UrlWithSlashError.MissingSlash),
-  // Stryker disable next-line StringLiteral
   v.brand("UrlWithSlash"),
 );
 

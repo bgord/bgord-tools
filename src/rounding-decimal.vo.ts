@@ -7,7 +7,6 @@ export const RoundingDecimal = v.pipe(
   v.integer(RoundingDecimalError.Type),
   v.minValue(0, RoundingDecimalError.Invalid),
   v.maxValue(100, RoundingDecimalError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("RoundingDecimal"),
 );
 

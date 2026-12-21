@@ -20,7 +20,6 @@ export const DayIsoId = v.pipe(
       return false;
     }
   }, DayIsoIdError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("DayIsoId"),
 );
 

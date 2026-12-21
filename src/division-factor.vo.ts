@@ -6,7 +6,6 @@ export const DivisionFactor = v.pipe(
   v.number(DivisionFactorError.Type),
   v.finite(DivisionFactorError.Invalid),
   v.gtValue(0, DivisionFactorError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("DivisionFactor"),
 );
 

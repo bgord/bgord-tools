@@ -27,7 +27,6 @@ export const Timezone = v.pipe(
     }
   }, TimezoneError.Invalid),
   v.transform(toTimeZoneId),
-  // Stryker disable next-line StringLiteral
   v.brand("Timezone"),
 );
 

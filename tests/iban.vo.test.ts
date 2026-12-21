@@ -1,5 +1,7 @@
 import { describe, expect, test } from "bun:test";
+import * as v from "valibot";
 import { Iban } from "../src/iban.vo";
+import { IbanSchema } from "../src/iban-schema.vo";
 
 describe("Iban", () => {
   test("normalizes and formats", () => {
@@ -25,6 +27,12 @@ describe("Iban", () => {
       expect(iban.format()).toEqual(formatted);
       expect(iban.countryCode).toEqual(normalized.slice(0, 2));
     }
+  });
+
+  test("fromValueSafe", () => {
+    const iban = Iban.fromValueSafe(v.parse(IbanSchema, "PL61 1090 1014 0000 0712 1981 2874"));
+
+    expect(iban.toString()).toEqual("PL61109010140000071219812874");
   });
 
   test("toJSON", () => {

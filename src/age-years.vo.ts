@@ -9,7 +9,6 @@ export const AgeYears = v.pipe(
   v.integer(AgeYearsError.Type),
   v.minValue(AgeYearsConstraints.min, AgeYearsError.Invalid),
   v.maxValue(AgeYearsConstraints.max, AgeYearsError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("AgeYears"),
 );
 

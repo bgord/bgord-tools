@@ -95,6 +95,7 @@ describe("Money", () => {
 
     expect(oneHundred.isGreaterThan(oneHundred)).toEqual(false);
     expect(twoHundred.isGreaterThan(oneHundred)).toEqual(true);
+    expect(oneHundred.isGreaterThan(twoHundred)).toEqual(false);
   });
 
   test("isSmallerThan", () => {
@@ -103,6 +104,7 @@ describe("Money", () => {
 
     expect(oneHundred.isSmallerThan(oneHundred)).toEqual(false);
     expect(oneHundred.isSmallerThan(twoHundred)).toEqual(true);
+    expect(twoHundred.isSmallerThan(oneHundred)).toEqual(false);
   });
 
   test("isZero", () => {

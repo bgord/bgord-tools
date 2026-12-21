@@ -10,7 +10,6 @@ export const Email = v.pipe(
   v.string(EmailError.Type),
   v.maxLength(254, EmailError.TooLong),
   v.email(EmailError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("Email"),
 );
 

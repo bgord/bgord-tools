@@ -11,7 +11,6 @@ const MONTH_ISO_ID_CHARS_WHITELIST = /^[0-9]{4}-(0[1-9]|1[0-2])$/;
 export const MonthIsoId = v.pipe(
   v.string(MonthIsoIdError.Type),
   v.regex(MONTH_ISO_ID_CHARS_WHITELIST, MonthIsoIdError.BadChars),
-  // Stryker disable next-line StringLiteral
   v.brand("MonthIsoId"),
 );
 

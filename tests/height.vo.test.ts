@@ -52,6 +52,7 @@ describe("Height", () => {
 
     expect(a.isGreaterThan(a)).toEqual(false);
     expect(a.isGreaterThan(b)).toEqual(true);
+    expect(b.isGreaterThan(a)).toEqual(false);
   });
 
   test("isSmallerThan", () => {
@@ -60,6 +61,7 @@ describe("Height", () => {
 
     expect(a.isSmallerThan(a)).toEqual(false);
     expect(a.isSmallerThan(b)).toEqual(true);
+    expect(b.isSmallerThan(a)).toEqual(false);
   });
 
   test("isZero", () => {

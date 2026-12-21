@@ -75,6 +75,7 @@ describe("Distance", () => {
 
     expect(oneHundred.isLongerThan(oneHundred)).toEqual(false);
     expect(twoHundred.isLongerThan(oneHundred)).toEqual(true);
+    expect(oneHundred.isLongerThan(twoHundred)).toEqual(false);
   });
 
   test("isShorterThan", () => {
@@ -83,6 +84,7 @@ describe("Distance", () => {
 
     expect(oneHundred.isShorterThan(oneHundred)).toEqual(false);
     expect(oneHundred.isShorterThan(twoHundred)).toEqual(true);
+    expect(twoHundred.isShorterThan(oneHundred)).toEqual(false);
   });
 
   test("isZero", () => {
