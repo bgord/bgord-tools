@@ -20,10 +20,9 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
-    "@stryker-mutator/core": "10.1.1",
-    "@stryker-mutator/typescript-checker": "10.1.1",
     "@types/bun": "1.4.5",
     "fallow": "3.58.0",
+    "fallow-type-aware": "3.58.0",
     "lefthook": "2.3.3",
     "publint": "0.3.25",
     "typescript": "7.0.2"
