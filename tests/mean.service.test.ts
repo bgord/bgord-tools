@@ -28,7 +28,7 @@ describe("Mean", () => {
     expect(Mean.calculate([1, 3, 6], new RoundingToNearestStrategy())).toEqual(3);
   });
 
-  test("uses compensated summation", () => {
+  test("uses precise summation", () => {
     const values = Array.from({ length: 10_000 }, () => 0.1);
 
     expect(Mean.calculate(values, new RoundingDecimalStrategy(15))).toEqual(0.1);
