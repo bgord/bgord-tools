@@ -17,7 +17,7 @@ describe("RoundingDecimalStrategy", () => {
   });
 
   test("invalid", () => {
-    // @ts-expect-error
+    // @ts-expect-error Changed schema assertion
     expect(() => new RoundingDecimalStrategy("")).toThrow("rounding.decimal.type");
     expect(() => new RoundingDecimalStrategy(101)).toThrow("rounding.decimal.invalid");
   });

@@ -60,7 +60,7 @@ describe("Year", () => {
   });
 
   test("fromIsoId - invalid", () => {
-    // @ts-expect-error
+    // @ts-expect-error Changed schema assertion
     expect(() => Year.fromIsoId("invalid")).toThrow("year.iso.id.bad.chars");
   });
 

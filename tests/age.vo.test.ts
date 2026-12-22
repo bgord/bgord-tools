@@ -64,7 +64,7 @@ describe("Age", () => {
         birthdate: Timestamp.fromString("2125-10-01T00:00:00Z"),
         now: mocks.TIME_ZERO,
       }),
-    ).toThrowError("age.future.birthdate");
+    ).toThrow("age.future.birthdate");
   });
 
   test("fromBirthdate - birthday has already happened", () => {
@@ -92,7 +92,7 @@ describe("Age", () => {
   });
 
   test("fromBirthdate - rejects future dates", () => {
-    expect(() => Age.fromBirthdate({ birthdate: "2125-10-01T00:00:00Z", now: mocks.TIME_ZERO })).toThrowError(
+    expect(() => Age.fromBirthdate({ birthdate: "2125-10-01T00:00:00Z", now: mocks.TIME_ZERO })).toThrow(
       "age.future.birthdate",
     );
   });

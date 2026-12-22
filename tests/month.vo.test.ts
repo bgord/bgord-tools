@@ -44,7 +44,7 @@ describe("Month", () => {
   });
 
   test("fromIsoId - invalid", () => {
-    // @ts-expect-error
+    // @ts-expect-error Changed schema assertion
     expect(() => Month.fromIsoId("invalid")).toThrow("month.iso.id.bad.chars");
   });
 

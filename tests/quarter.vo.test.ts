@@ -45,7 +45,7 @@ describe("Quarter", () => {
   });
 
   test("fromIsoId - invalid", () => {
-    // @ts-expect-error
+    // @ts-expect-error Changed schema assertion
     expect(() => Quarter.fromIsoId("invalid")).toThrow("quarter.iso.id.bad.chars");
   });
 

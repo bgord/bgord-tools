@@ -9,11 +9,13 @@ const now = Temporal.Now.instant().epochMilliseconds;
 
 describe("Timestamp", () => {
   test("fromInstant", () => {
-    expect(Timestamp.fromInstant(Temporal.Instant.from(mocks.TIME_ZERO_PLAIN_DATE_TIME)));
+    expect(Timestamp.fromInstant(Temporal.Instant.from(mocks.TIME_ZERO_PLAIN_DATE_TIME)).ms).toEqual(
+      mocks.TIME_ZERO.ms,
+    );
   });
 
   test("fromString - success", () => {
-    expect(Timestamp.fromString(mocks.TIME_ZERO_PLAIN_DATE_TIME));
+    expect(Timestamp.fromString(mocks.TIME_ZERO_PLAIN_DATE_TIME).ms).toEqual(mocks.TIME_ZERO.ms);
   });
 
   test("fromString - error", () => {
@@ -21,7 +23,7 @@ describe("Timestamp", () => {
   });
 
   test("fromValueSafe - success", () => {
-    expect(Timestamp.fromValueSafe(mocks.TIME_ZERO.ms));
+    expect(Timestamp.fromValueSafe(mocks.TIME_ZERO.ms).ms).toEqual(mocks.TIME_ZERO.ms);
   });
 
   test("fromValueSafe - error", () => {
@@ -29,7 +31,7 @@ describe("Timestamp", () => {
   });
 
   test("fromNumber - success", () => {
-    expect(Timestamp.fromNumber(mocks.TIME_ZERO.ms));
+    expect(Timestamp.fromNumber(mocks.TIME_ZERO.ms).ms).toEqual(mocks.TIME_ZERO.ms);
   });
 
   test("fromNumber - error", () => {

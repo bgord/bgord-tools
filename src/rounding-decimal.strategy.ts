@@ -10,6 +10,6 @@ export class RoundingDecimalStrategy implements RoundingStrategy {
   }
 
   round(value: number): number {
-    return Number.parseFloat(value.toFixed(this.decimals));
+    return Number(value.toFixed(this.decimals));
   }
 }

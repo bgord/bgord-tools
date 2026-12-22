@@ -24,7 +24,7 @@ export class Iban {
     // (.{4}) - capture any four characters
     // (?=.) - positive lookahead, at least one more character after the match
     // "$1 " - replace each match with the group and a space
-    return this.value.replace(/(.{4})(?=.)/g, "$1 ");
+    return this.value.replaceAll(/(.{4})(?=.)/g, "$1 ");
   }
 
   get countryCode(): string {

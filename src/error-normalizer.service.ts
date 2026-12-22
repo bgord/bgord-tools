@@ -27,16 +27,17 @@ export class ErrorNormalizer {
 
       seen.add(error);
 
-      const cause =
-        error.cause instanceof Error
-          ? ErrorNormalizer.normalizeWithGuard(error.cause, seen)
-          : typeof error.cause === "string"
-            ? { message: error.cause }
-            : undefined;
+      const cause = ErrorNormalizer.normalizeCause(error.cause, seen);
 
       return { message: error.message, name: error.name, stack: error.stack, cause };
     }
 
     return { message: String(error) };
+  }
+
+  private static normalizeCause(cause: unknown, seen: WeakSet<object>): NormalizedError | undefined {
+    if (cause instanceof Error) return ErrorNormalizer.normalizeWithGuard(cause, seen);
+    if (typeof cause === "string") return { message: cause };
+    return undefined;
   }
 }

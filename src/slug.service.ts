@@ -4,13 +4,13 @@ export class Slug {
 
   static generate(input: string, separator = "-"): string {
     return (
-      [...input.normalize("NFC")]
+      Array.from(input.normalize("NFC"))
         .map((character) => (Slug.WHITELIST.test(character) ? character : separator))
         .join("")
         // Collapse multiple consecutive separators
-        .replace(new RegExp(`\\${separator}+`, "g"), separator)
+        .replaceAll(new RegExp(`\\${separator}+`, "g"), separator)
         // Trim leading and trailing separators
-        .replace(new RegExp(`^\\${separator}|\\${separator}$`, "g"), "")
+        .replaceAll(new RegExp(`^\\${separator}|\\${separator}$`, "g"), "")
         .toLocaleLowerCase()
     );
   }
