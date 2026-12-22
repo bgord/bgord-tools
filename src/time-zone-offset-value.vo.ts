@@ -13,11 +13,11 @@ export const TimeZoneOffsetValue = v.pipe(
   v.unknown(),
   v.transform((value) => {
     if (value === undefined || value === null || value === "") return 0;
-    if (typeof value === "number") return value;
-    if (typeof value === "string" && TIME_ZONE_OFFSET_VALUE_CHARS_WHITELIST.test(value)) return Number(value);
 
-    // Rejected by v.number below
-    return Number.NaN;
+    // Anything else is rejected by v.number below
+    return typeof value === "string" && TIME_ZONE_OFFSET_VALUE_CHARS_WHITELIST.test(value)
+      ? Number(value)
+      : value;
   }),
   v.number(TimeZoneOffsetValueError.Type),
   v.integer(TimeZoneOffsetValueError.Type),
