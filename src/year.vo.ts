@@ -2,8 +2,8 @@ import * as v from "valibot";
 import { DateRange } from "./date-range.vo";
 import { Int } from "./int.vo";
 import type { IntegerType } from "./integer.vo";
-import { Timestamp } from "./timestamp.vo";
 import type { TimestampValueType } from "./timestamp-value.vo";
+import { Timestamp } from "./timestamp.vo";
 import { YearIsoId, type YearIsoIdType } from "./year-iso-id.vo";
 
 export class Year extends DateRange {

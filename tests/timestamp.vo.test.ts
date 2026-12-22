@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import { Duration } from "../src/duration.service";
-import { Timestamp } from "../src/timestamp.vo";
 import { TimestampValue } from "../src/timestamp-value.vo";
+import { Timestamp } from "../src/timestamp.vo";
 import * as mocks from "./mocks";
 
 const now = Temporal.Now.instant().epochMilliseconds;

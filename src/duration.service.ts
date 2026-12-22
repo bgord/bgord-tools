@@ -1,8 +1,8 @@
 import * as v from "valibot";
 import { DurationMs, type DurationMsType } from "./duration-ms.vo";
 import type { MultiplicationFactorType } from "./multiplication-factor.vo";
-import type { RoundingStrategy } from "./rounding.strategy";
 import { RoundingDecimalStrategy } from "./rounding-decimal.strategy";
+import type { RoundingStrategy } from "./rounding.strategy";
 
 export class Duration {
   private static readonly rounding: RoundingStrategy = new RoundingDecimalStrategy(2);

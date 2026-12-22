@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
-import { Distance } from "../src/distance.vo";
 import { DistanceValue } from "../src/distance-value.vo";
+import { Distance } from "../src/distance.vo";
 import { RoundingDecimalStrategy } from "../src/rounding-decimal.strategy";
 
 describe("Distance", () => {

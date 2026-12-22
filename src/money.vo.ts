@@ -2,8 +2,8 @@ import * as v from "valibot";
 import type { DivisionFactorType } from "./division-factor.vo";
 import { MoneyAmount, type MoneyAmountType } from "./money-amount.vo";
 import type { MultiplicationFactorType } from "./multiplication-factor.vo";
-import type { RoundingStrategy } from "./rounding.strategy";
 import { RoundingToNearestStrategy } from "./rounding-to-nearest.strategy";
+import type { RoundingStrategy } from "./rounding.strategy";
 
 export const MoneyError = { SubtractResultLessThanZero: "money.subtract.result.less.than.zero" };
 

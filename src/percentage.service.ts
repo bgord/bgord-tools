@@ -1,5 +1,5 @@
-import type { RoundingStrategy } from "./rounding.strategy";
 import { RoundingToNearestStrategy } from "./rounding-to-nearest.strategy";
+import type { RoundingStrategy } from "./rounding.strategy";
 
 export const PercentageError = {
   InvalidNumerator: "percentage.invalid.numerator",

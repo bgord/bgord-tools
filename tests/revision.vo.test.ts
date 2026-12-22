@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import { ETag, WeakETag } from "../src/etags.vo";
-import { Revision } from "../src/revision.vo";
 import { RevisionValue } from "../src/revision-value.vo";
+import { Revision } from "../src/revision.vo";
 
 describe("Revision", () => {
   test("happy path", () => {

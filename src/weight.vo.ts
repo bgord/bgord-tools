@@ -1,8 +1,8 @@
 import * as v from "valibot";
 import type { DivisionFactorType } from "./division-factor.vo";
 import type { MultiplicationFactorType } from "./multiplication-factor.vo";
-import type { RoundingStrategy } from "./rounding.strategy";
 import { RoundingToNearestStrategy } from "./rounding-to-nearest.strategy";
+import type { RoundingStrategy } from "./rounding.strategy";
 import { WeightGrams, type WeightGramsType } from "./weight-grams.vo";
 
 export class Weight {

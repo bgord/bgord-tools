@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import { Extension } from "../src/extension.vo";
-import { Mime } from "../src/mime.vo";
-import { MimeRegistry } from "../src/mime-registry.service";
 import { MimeRegistryEntry } from "../src/mime-registry-entry.vo";
+import { MimeRegistry } from "../src/mime-registry.service";
+import { Mime } from "../src/mime.vo";
 
 const jpegMime = Mime.fromString("image/jpeg");
 const jpgExtension = v.parse(Extension, "jpg");

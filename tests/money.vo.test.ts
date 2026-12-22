@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import { DivisionFactor } from "../src/division-factor.vo";
-import { Money } from "../src/money.vo";
 import { MoneyAmount } from "../src/money-amount.vo";
+import { Money } from "../src/money.vo";
 import { MultiplicationFactor } from "../src/multiplication-factor.vo";
 import { RoundingDownStrategy } from "../src/rounding-down.strategy";
 import { RoundingUpStrategy } from "../src/rounding-up.strategy";

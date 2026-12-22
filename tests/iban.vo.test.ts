@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
-import { Iban } from "../src/iban.vo";
 import { IbanSchema } from "../src/iban-schema.vo";
+import { Iban } from "../src/iban.vo";
 
 describe("Iban", () => {
   test("normalizes and formats", () => {

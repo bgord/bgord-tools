@@ -1,7 +1,7 @@
 import * as v from "valibot";
 import { HeightMillimeters, type HeightMillimetersType } from "./height-millimeters.vo";
-import type { RoundingStrategy } from "./rounding.strategy";
 import { RoundingToNearestStrategy } from "./rounding-to-nearest.strategy";
+import type { RoundingStrategy } from "./rounding.strategy";
 
 export class Height {
   private static readonly ZERO = v.parse(HeightMillimeters, 0);

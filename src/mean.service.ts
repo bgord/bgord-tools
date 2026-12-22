@@ -1,5 +1,5 @@
-import type { RoundingStrategy } from "./rounding.strategy";
 import { RoundingDecimalStrategy } from "./rounding-decimal.strategy";
+import type { RoundingStrategy } from "./rounding.strategy";
 import { Sum } from "./sum.service";
 
 export const MeanError = { NotEnoughValues: "mean.not.enough.values" };

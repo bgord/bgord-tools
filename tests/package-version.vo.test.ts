@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
-import { PackageVersion } from "../src/package-version.vo";
 import { PackageVersionSchema } from "../src/package-version-schema.vo";
+import { PackageVersion } from "../src/package-version.vo";
 
 describe("PackageVersion", () => {
   test("fromVersionString", () => {

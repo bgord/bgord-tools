@@ -2,9 +2,9 @@ import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import { Basename } from "../src/basename.vo";
 import { Extension } from "../src/extension.vo";
-import { Filename } from "../src/filename.vo";
 import { FilenameAffix, FilenameAffixStrategy } from "../src/filename-affix.vo";
 import { FilenameFromStringError } from "../src/filename-from-string.vo";
+import { Filename } from "../src/filename.vo";
 
 describe("Filename", () => {
   test("fromParts", () => {

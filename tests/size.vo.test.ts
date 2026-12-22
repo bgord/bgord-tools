@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
-import { Size } from "../src/size.vo";
 import { SizeBytes } from "../src/size-bytes.vo";
+import { Size } from "../src/size.vo";
 
 describe("Size", () => {
   test("happy path", () => {

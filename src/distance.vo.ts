@@ -1,7 +1,7 @@
 import * as v from "valibot";
 import { DistanceValue, type DistanceValueType } from "./distance-value.vo";
-import type { RoundingStrategy } from "./rounding.strategy";
 import { RoundingToNearestStrategy } from "./rounding-to-nearest.strategy";
+import type { RoundingStrategy } from "./rounding.strategy";
 
 export const DistanceError = { SubtractResultLessThanZero: "distance.subtract.result.less.than.zero" };
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
-import { Minute } from "../src/minute.vo";
 import { MinuteValue } from "../src/minute-value.vo";
+import { Minute } from "../src/minute.vo";
 import * as mocks from "./mocks";
 
 const FIVE = Minute.fromNumber(5);

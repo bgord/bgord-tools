@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
-import { Email } from "../src/email.vo";
 import { EmailMask } from "../src/email-mask.service";
+import { Email } from "../src/email.vo";
 
 describe("EmailMask", () => {
   test("works for 1 char", () => {

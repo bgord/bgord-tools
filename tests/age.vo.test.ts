@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
-import { Age } from "../src/age.vo";
 import { AgeYears } from "../src/age-years.vo";
+import { Age } from "../src/age.vo";
 import { Timestamp } from "../src/timestamp.vo";
 import * as mocks from "./mocks";
 

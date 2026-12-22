@@ -1,6 +1,6 @@
 import type { ExtensionType } from "./extension.vo";
-import type { Mime } from "./mime.vo";
 import type { MimeRegistryEntry } from "./mime-registry-entry.vo";
+import type { Mime } from "./mime.vo";
 
 export const MimeRegistryError = {
   ExtensionNotFound: "mime.registry.extension.not.found",

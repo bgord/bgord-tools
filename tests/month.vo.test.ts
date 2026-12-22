@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import { Duration } from "../src/duration.service";
 import { Int } from "../src/int.vo";
-import { Month } from "../src/month.vo";
 import { MonthIsoId } from "../src/month-iso-id.vo";
+import { Month } from "../src/month.vo";
 import { Timestamp } from "../src/timestamp.vo";
 import * as mocks from "./mocks";
 

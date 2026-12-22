@@ -1,7 +1,7 @@
 import * as v from "valibot";
-import { Integer, type IntegerType } from "./integer.vo";
 import { IntegerNonNegative, type IntegerNonNegativeType } from "./integer-non-negative.vo";
 import { IntegerPositive, type IntegerPositiveType } from "./integer-positive.vo";
+import { Integer, type IntegerType } from "./integer.vo";
 
 export class Int {
   static positive(candidate: number): IntegerPositiveType {

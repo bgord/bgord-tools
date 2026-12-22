@@ -4,8 +4,8 @@ import { DivisionFactor } from "../src/division-factor.vo";
 import { MultiplicationFactor } from "../src/multiplication-factor.vo";
 import { RoundingDecimalStrategy } from "../src/rounding-decimal.strategy";
 import { RoundingUpStrategy } from "../src/rounding-up.strategy";
-import { Weight } from "../src/weight.vo";
 import { WeightGrams } from "../src/weight-grams.vo";
+import { Weight } from "../src/weight.vo";
 
 const twoDecimals = new RoundingDecimalStrategy(2);
 const threeDecimals = new RoundingDecimalStrategy(3);

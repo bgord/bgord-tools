@@ -1,7 +1,7 @@
 import * as v from "valibot";
 import { Extension } from "./extension.vo";
-import { Mime } from "./mime.vo";
 import { MimeRegistryEntry } from "./mime-registry-entry.vo";
+import { Mime } from "./mime.vo";
 
 export const Mimes = {
   csv: new MimeRegistryEntry(Mime.fromString("text/csv"), v.parse(Extension, "csv")),

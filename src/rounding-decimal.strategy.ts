@@ -1,6 +1,6 @@
 import * as v from "valibot";
-import type { RoundingStrategy } from "./rounding.strategy";
 import { RoundingDecimal } from "./rounding-decimal.vo";
+import type { RoundingStrategy } from "./rounding.strategy";
 
 export class RoundingDecimalStrategy implements RoundingStrategy {
   private readonly decimals: number;

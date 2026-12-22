@@ -1,7 +1,7 @@
 import * as v from "valibot";
 import { MinuteValue, MinuteValueConstraints, type MinuteValueType } from "./minute-value.vo";
-import { Timestamp } from "./timestamp.vo";
 import type { TimestampValueType } from "./timestamp-value.vo";
+import { Timestamp } from "./timestamp.vo";
 
 export class Minute {
   private constructor(private readonly value: MinuteValueType) {}

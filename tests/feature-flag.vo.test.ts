@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { FeatureFlag } from "../src/feature-flag.vo";
 import { FeatureFlagEnum } from "../src/feature-flag-value.vo";
+import { FeatureFlag } from "../src/feature-flag.vo";
 
 const on = FeatureFlag.from(FeatureFlagEnum.yes);
 const off = FeatureFlag.from(FeatureFlagEnum.no);

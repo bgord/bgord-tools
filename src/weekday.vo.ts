@@ -1,6 +1,6 @@
 import * as v from "valibot";
-import { Timestamp } from "./timestamp.vo";
 import type { TimestampValueType } from "./timestamp-value.vo";
+import { Timestamp } from "./timestamp.vo";
 import { WeekdayIsoId, type WeekdayIsoIdType } from "./weekday-iso-id.vo";
 
 export class Weekday {

@@ -3,8 +3,8 @@ import * as v from "valibot";
 import { Duration } from "../src/duration.service";
 import { Int } from "../src/int.vo";
 import { Timestamp } from "../src/timestamp.vo";
-import { Year } from "../src/year.vo";
 import { YearIsoId } from "../src/year-iso-id.vo";
+import { Year } from "../src/year.vo";
 import * as mocks from "./mocks";
 
 const twentyTwentyThree = v.parse(YearIsoId, "2023");

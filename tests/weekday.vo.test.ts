@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import { Timestamp } from "../src/timestamp.vo";
-import { Weekday } from "../src/weekday.vo";
 import { WeekdayIsoId } from "../src/weekday-iso-id.vo";
+import { Weekday } from "../src/weekday.vo";
 import * as mocks from "./mocks";
 
 describe("Weekday", () => {

@@ -3,8 +3,8 @@ import * as v from "valibot";
 import { Duration } from "../src/duration.service";
 import { Int } from "../src/int.vo";
 import { Timestamp } from "../src/timestamp.vo";
-import { Week } from "../src/week.vo";
 import { WeekIsoId } from "../src/week-iso-id.vo";
+import { Week } from "../src/week.vo";
 import * as mocks from "./mocks";
 
 const w46 = v.parse(WeekIsoId, "2023-W46");

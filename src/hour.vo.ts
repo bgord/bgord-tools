@@ -1,7 +1,7 @@
 import * as v from "valibot";
 import { HourValue, HourValueConstraints, type HourValueType } from "./hour-value.vo";
-import { Timestamp } from "./timestamp.vo";
 import type { TimestampValueType } from "./timestamp-value.vo";
+import { Timestamp } from "./timestamp.vo";
 
 export class Hour {
   private constructor(private readonly value: HourValueType) {}
