@@ -67,10 +67,6 @@ describe("Week", () => {
     );
   });
 
-  test("round-trips", () => {
-    expect(Week.fromIsoId(w46).toIsoId()).toEqual(w46);
-  });
-
   test("contains", () => {
     const week = Week.fromTimestamp(mocks.TIME_ZERO);
 

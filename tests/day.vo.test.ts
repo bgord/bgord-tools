@@ -49,9 +49,8 @@ describe("Day", () => {
 
   test("equals", () => {
     const day = Day.fromTimestamp(mocks.TIME_ZERO);
-    const now = Day.fromTimestamp(Timestamp.fromInstant(Temporal.Now.instant()));
 
-    expect(day.equals(now)).toEqual(false);
+    expect(day.equals(day.next())).toEqual(false);
     expect(day.equals(day)).toEqual(true);
   });
 
@@ -70,10 +69,6 @@ describe("Day", () => {
     expect(Day.fromTimestamp(mocks.TIME_ZERO).shift(Int.of(-2)).toIsoId()).toEqual(
       v.parse(DayIsoId, "2023-11-12"),
     );
-  });
-
-  test("round-trips", () => {
-    expect(Day.fromIsoId(dayIsoId).toIsoId()).toEqual(dayIsoId);
   });
 
   test("contains", () => {

@@ -10,10 +10,7 @@ export class Week extends DateRange {
   static fromTimestamp(timestamp: Timestamp): Week {
     const plain = timestamp.toPlainDateUTC();
 
-    const start = plain
-      .subtract({ days: plain.dayOfWeek - 1 })
-      .toZonedDateTime("UTC")
-      .startOfDay();
+    const start = plain.subtract({ days: plain.dayOfWeek - 1 }).toZonedDateTime("UTC");
     const end = start.add({ days: 7 }).subtract({ milliseconds: 1 });
 
     return new Week(Timestamp.fromInstant(start.toInstant()), Timestamp.fromInstant(end.toInstant()));

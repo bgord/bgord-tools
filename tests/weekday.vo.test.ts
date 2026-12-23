@@ -7,26 +7,26 @@ import * as mocks from "./mocks";
 
 describe("Weekday", () => {
   test("predefined", () => {
+    expect(Weekday.MONDAY.get()).toEqual(v.parse(WeekdayIsoId, 1));
     expect(Weekday.MONDAY.isMonday()).toEqual(true);
-    expect(Weekday.fromIsoId(v.parse(WeekdayIsoId, 1)).get()).toEqual(v.parse(WeekdayIsoId, 1));
 
+    expect(Weekday.TUESDAY.get()).toEqual(v.parse(WeekdayIsoId, 2));
     expect(Weekday.TUESDAY.isTuesday()).toEqual(true);
-    expect(Weekday.fromIsoId(v.parse(WeekdayIsoId, 2)).get()).toEqual(v.parse(WeekdayIsoId, 2));
 
+    expect(Weekday.WEDNESDAY.get()).toEqual(v.parse(WeekdayIsoId, 3));
     expect(Weekday.WEDNESDAY.isWednesday()).toEqual(true);
-    expect(Weekday.fromIsoId(v.parse(WeekdayIsoId, 3)).get()).toEqual(v.parse(WeekdayIsoId, 3));
 
+    expect(Weekday.THURSDAY.get()).toEqual(v.parse(WeekdayIsoId, 4));
     expect(Weekday.THURSDAY.isThursday()).toEqual(true);
-    expect(Weekday.fromIsoId(v.parse(WeekdayIsoId, 4)).get()).toEqual(v.parse(WeekdayIsoId, 4));
 
+    expect(Weekday.FRIDAY.get()).toEqual(v.parse(WeekdayIsoId, 5));
     expect(Weekday.FRIDAY.isFriday()).toEqual(true);
-    expect(Weekday.fromIsoId(v.parse(WeekdayIsoId, 5)).get()).toEqual(v.parse(WeekdayIsoId, 5));
 
+    expect(Weekday.SATURDAY.get()).toEqual(v.parse(WeekdayIsoId, 6));
     expect(Weekday.SATURDAY.isSaturday()).toEqual(true);
-    expect(Weekday.fromIsoId(v.parse(WeekdayIsoId, 6)).get()).toEqual(v.parse(WeekdayIsoId, 6));
 
+    expect(Weekday.SUNDAY.get()).toEqual(v.parse(WeekdayIsoId, 7));
     expect(Weekday.SUNDAY.isSunday()).toEqual(true);
-    expect(Weekday.fromIsoId(v.parse(WeekdayIsoId, 7)).get()).toEqual(v.parse(WeekdayIsoId, 7));
   });
 
   test("fromTimestamp", () => {

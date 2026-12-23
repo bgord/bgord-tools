@@ -38,6 +38,7 @@ describe("MonthIsoId", () => {
 
   test("rejects structurally invalid strings", () => {
     const invalid = ["2023-1", "2023/01", "23-01"];
+
     for (const value of invalid) {
       expect(() => v.parse(MonthIsoId, value)).toThrow("month.iso.id.bad.chars");
     }

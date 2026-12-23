@@ -71,7 +71,7 @@ describe("Month", () => {
     );
 
     for (const value of months) {
-      expect(Month.fromIsoId(v.parse(MonthIsoId, value)).toIsoId()).toEqual(value);
+      expect(Month.fromIsoId(value).toIsoId()).toEqual(value);
     }
   });
 

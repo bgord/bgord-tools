@@ -8,7 +8,7 @@ import { Timestamp } from "./timestamp.vo";
 
 export class Month extends DateRange {
   static fromTimestamp(timestamp: Timestamp): Month {
-    const start = timestamp.toPlainDateUTC().with({ day: 1 }).toZonedDateTime("UTC").startOfDay();
+    const start = timestamp.toPlainDateUTC().with({ day: 1 }).toZonedDateTime("UTC");
     const end = start.add({ months: 1 }).subtract({ milliseconds: 1 });
 
     return new Month(Timestamp.fromInstant(start.toInstant()), Timestamp.fromInstant(end.toInstant()));
@@ -19,11 +19,7 @@ export class Month extends DateRange {
   }
 
   static fromIsoId(iso: MonthIsoIdType): Month {
-    const parts = v.parse(MonthIsoId, iso).split("-");
-    const year = Number(parts[0]);
-    const month = Number(parts[1]);
-
-    const plain = Temporal.PlainDate.from({ year, month, day: 1 });
+    const plain = Temporal.PlainDate.from(`${v.parse(MonthIsoId, iso)}-01`);
 
     return Month.fromTimestamp(Timestamp.fromInstant(plain.toZonedDateTime("UTC").toInstant()));
   }

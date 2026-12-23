@@ -24,6 +24,6 @@ describe("YearIsoId", () => {
   });
 
   test("rejects 5 digits year", () => {
-    expect(() => v.parse(YearIsoId, "202A")).toThrow("year.iso.id.bad.chars");
+    expect(() => v.parse(YearIsoId, "20255")).toThrow("year.iso.id.bad.chars");
   });
 });

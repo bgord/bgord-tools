@@ -8,9 +8,7 @@ import { YearIsoId, type YearIsoIdType } from "./year-iso-id.vo";
 
 export class Year extends DateRange {
   static fromTimestamp(timestamp: Timestamp): Year {
-    const year = timestamp.toPlainDateUTC().year;
-
-    const start = Temporal.PlainDate.from({ year, month: 1, day: 1 }).toZonedDateTime("UTC").startOfDay();
+    const start = timestamp.toPlainDateUTC().with({ month: 1, day: 1 }).toZonedDateTime("UTC");
     const end = start.add({ years: 1 }).subtract({ milliseconds: 1 });
 
     return new Year(Timestamp.fromInstant(start.toInstant()), Timestamp.fromInstant(end.toInstant()));
@@ -25,13 +23,9 @@ export class Year extends DateRange {
   }
 
   static fromIsoId(isoId: YearIsoIdType): Year {
-    return Year.fromTimestamp(
-      Timestamp.fromInstant(
-        Temporal.PlainDate.from({ year: Number(v.parse(YearIsoId, isoId)), month: 1, day: 1 })
-          .toZonedDateTime("UTC")
-          .toInstant(),
-      ),
-    );
+    const plain = Temporal.PlainDate.from(`${v.parse(YearIsoId, isoId)}-01-01`);
+
+    return Year.fromTimestamp(Timestamp.fromInstant(plain.toZonedDateTime("UTC").toInstant()));
   }
 
   toIsoId(): YearIsoIdType {

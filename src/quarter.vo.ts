@@ -10,13 +10,7 @@ export class Quarter extends DateRange {
   static fromTimestamp(timestamp: Timestamp): Quarter {
     const plain = timestamp.toPlainDateUTC();
 
-    const start = Temporal.PlainDate.from({
-      year: plain.year,
-      month: Math.ceil(plain.month / 3) * 3 - 2,
-      day: 1,
-    })
-      .toZonedDateTime("UTC")
-      .startOfDay();
+    const start = plain.with({ month: Math.ceil(plain.month / 3) * 3 - 2, day: 1 }).toZonedDateTime("UTC");
     const end = start.add({ months: 3 }).subtract({ milliseconds: 1 });
 
     return new Quarter(Timestamp.fromInstant(start.toInstant()), Timestamp.fromInstant(end.toInstant()));
