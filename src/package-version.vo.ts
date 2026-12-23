@@ -13,8 +13,7 @@ export class PackageVersion {
   }
 
   static fromVersionStringSafe(candidate: PackageVersionSchemaType): PackageVersion {
-    const withoutPrefix = candidate.startsWith("v") ? candidate.slice(1) : candidate;
-    const parts = withoutPrefix.split(".");
+    const parts = candidate.replace("v", "").split(".");
     const major = Number(parts[0]);
     const minor = Number(parts[1]);
     const patch = Number(parts[2]);
@@ -22,10 +21,8 @@ export class PackageVersion {
     return new PackageVersion(major, minor, patch);
   }
 
-  private compareTo(another: PackageVersion): -1 | 0 | 1 {
-    const difference = this.major - another.major || this.minor - another.minor || this.patch - another.patch;
-
-    return Math.sign(difference) as -1 | 0 | 1;
+  private compareTo(another: PackageVersion): number {
+    return this.major - another.major || this.minor - another.minor || this.patch - another.patch;
   }
 
   equals(another: PackageVersion): boolean {
@@ -33,19 +30,19 @@ export class PackageVersion {
   }
 
   isGreaterThan(another: PackageVersion): boolean {
-    return this.compareTo(another) === 1;
+    return this.compareTo(another) > 0;
   }
 
   isGreaterThanOrEqual(another: PackageVersion): boolean {
-    return this.compareTo(another) !== -1;
+    return this.compareTo(another) >= 0;
   }
 
   isSmallerThan(another: PackageVersion): boolean {
-    return this.compareTo(another) === -1;
+    return this.compareTo(another) < 0;
   }
 
   isSmallerThanOrEqual(another: PackageVersion): boolean {
-    return this.compareTo(another) !== 1;
+    return this.compareTo(another) <= 0;
   }
 
   toString(): string {

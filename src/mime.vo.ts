@@ -21,8 +21,10 @@ export class Mime {
   }
 
   isSatisfiedBy(another: Mime): boolean {
-    if (!(this.type === another.type || this.type === "*")) return false;
-    return this.subtype === another.subtype || this.subtype === "*";
+    const isTypeSatisfied = this.type === "*" || this.type === another.type;
+    const isSubtypeSatisfied = this.subtype === "*" || this.subtype === another.subtype;
+
+    return isTypeSatisfied && isSubtypeSatisfied;
   }
 
   toString(): string {

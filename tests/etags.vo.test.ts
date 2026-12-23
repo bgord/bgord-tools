@@ -28,6 +28,7 @@ describe("ETag", () => {
 
   test("returns null for empty", () => {
     expect(ETag.fromHeader()).toEqual(null);
+    expect(ETag.fromHeader("")).toEqual(null);
   });
 
   test("static", () => {
@@ -71,6 +72,8 @@ describe("WeakETag", () => {
 
   test("returns null for empty", () => {
     expect(WeakETag.fromHeader()).toEqual(null);
+    expect(WeakETag.fromHeader("")).toEqual(null);
+    expect(WeakETag.fromHeader("W/")).toEqual(null);
   });
 
   test("static", () => {

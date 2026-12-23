@@ -15,6 +15,8 @@ export class ETag {
   }
 
   static fromHeader(value?: ETagValueType): ETag | null {
+    if (!value) return null;
+
     const candidate = Number(value);
 
     if (Number.isNaN(candidate)) return null;
@@ -46,10 +48,10 @@ export class WeakETag {
   static fromHeader(value?: WeakETagValueType): WeakETag | null {
     if (!value?.startsWith("W/")) return null;
 
-    const candidate = Number(value.split("W/")[1]);
+    const etag = ETag.fromHeader(value.slice(2));
 
-    if (Number.isNaN(candidate)) return null;
-    return new WeakETag(v.parse(RevisionValue, candidate));
+    if (!etag) return null;
+    return new WeakETag(etag.revision);
   }
 
   toString(): string {

@@ -44,7 +44,7 @@ describe("MimeRegistry", () => {
 
   test("hasExtension", () => {
     expect(registry.hasExtension(jpgExtension)).toEqual(true);
-    expect(registry.hasExtension(jpgExtension)).toEqual(true);
+    expect(registry.hasExtension(jpegExtension)).toEqual(true);
     expect(registry.hasExtension(csvExtension)).toEqual(false);
   });
 

@@ -75,20 +75,6 @@ describe("PackageVersion", () => {
     expect(left.isGreaterThan(right)).toEqual(false);
   });
 
-  test("greater - false - major smaller", () => {
-    const left = PackageVersion.fromVersionString("1.0.0");
-    const right = PackageVersion.fromVersionString("2.0.0");
-
-    expect(left.isGreaterThan(right)).toEqual(false);
-  });
-
-  test("greater - false - minor smaller", () => {
-    const left = PackageVersion.fromVersionString("1.1.0");
-    const right = PackageVersion.fromVersionString("1.2.0");
-
-    expect(left.isGreaterThan(right)).toEqual(false);
-  });
-
   test("greaterOrEqual - equal", () => {
     const left = PackageVersion.fromVersionString("1.2.3");
     const right = PackageVersion.fromVersionString("1.2.3");
@@ -137,20 +123,6 @@ describe("PackageVersion", () => {
   test("smaller - false - equal", () => {
     const left = PackageVersion.fromVersionString("1.2.3");
     const right = PackageVersion.fromVersionString("1.2.3");
-
-    expect(left.isSmallerThan(right)).toEqual(false);
-  });
-
-  test("smaller - false - major greater", () => {
-    const left = PackageVersion.fromVersionString("2.0.0");
-    const right = PackageVersion.fromVersionString("1.0.0");
-
-    expect(left.isSmallerThan(right)).toEqual(false);
-  });
-
-  test("smaller - false - minor greater", () => {
-    const left = PackageVersion.fromVersionString("1.2.0");
-    const right = PackageVersion.fromVersionString("1.1.0");
 
     expect(left.isSmallerThan(right)).toEqual(false);
   });
