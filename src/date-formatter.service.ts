@@ -1,40 +1,29 @@
 import { Duration } from "./duration.service";
-import { RoundingDownStrategy } from "./rounding-down.strategy";
 import type { Timestamp } from "./timestamp.vo";
 
 export class DateFormatter {
+  // Offset follows Date.prototype.getTimezoneOffset(): UTC+2 is -120 minutes, so it is subtracted
   static datetime(timestamp: Timestamp, offset: Duration = Duration.ZERO): string {
-    const adjusted = timestamp.add(offset);
-    const zdt = adjusted.toZonedDateTimeUTC();
+    const time = timestamp.subtract(offset).toZonedDateTimeUTC().toPlainTime();
 
-    const month = zdt.month.toString().padStart(2, "0");
-    const day = zdt.day.toString().padStart(2, "0");
-    const hour = zdt.hour.toString().padStart(2, "0");
-    const minute = zdt.minute.toString().padStart(2, "0");
-
-    return `${zdt.year}/${month}/${day} ${hour}:${minute}`;
+    return `${DateFormatter.date(timestamp, offset)} ${time.toString({ smallestUnit: "minute" })}`;
   }
 
   static date(timestamp: Timestamp, offset: Duration = Duration.ZERO): string {
-    const adjusted = timestamp.add(offset);
-    const zdt = adjusted.toZonedDateTimeUTC();
-
-    const month = zdt.month.toString().padStart(2, "0");
-    const day = zdt.day.toString().padStart(2, "0");
-
-    return `${zdt.year}/${month}/${day}`;
+    return timestamp.subtract(offset).toPlainDateUTC().toString().replaceAll("-", "/");
   }
 
-  static relative(now: Timestamp, timestamp: Timestamp, offset: Duration = Duration.ZERO): string {
+  static relative(now: Timestamp, timestamp: Timestamp): string {
     const rtf = new Intl.RelativeTimeFormat("en-US");
-    const rounding = new RoundingDownStrategy();
-    const difference = now.difference(timestamp.add(offset));
-    const absolute = difference.toAbsolute();
-    const direction = -Math.sign(difference.ms);
+    const { ms } = timestamp.difference(now);
 
-    if (absolute.days >= 1) return rtf.format(direction * rounding.round(absolute.days), "day");
-    if (absolute.hours >= 1) return rtf.format(direction * rounding.round(absolute.hours), "hour");
-    if (absolute.minutes >= 1) return rtf.format(direction * rounding.round(absolute.minutes), "minute");
+    const days = Math.trunc(ms / Duration.Days(1).ms);
+    const hours = Math.trunc(ms / Duration.Hours(1).ms);
+    const minutes = Math.trunc(ms / Duration.Minutes(1).ms);
+
+    if (days) return rtf.format(days, "day");
+    if (hours) return rtf.format(hours, "hour");
+    if (minutes) return rtf.format(minutes, "minute");
 
     return "just now";
   }

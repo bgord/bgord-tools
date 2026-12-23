@@ -4,7 +4,8 @@ import { Duration } from "../src/duration.service";
 import { Timestamp } from "../src/timestamp.vo";
 
 const now = Timestamp.fromInstant(Temporal.Instant.from("2023-01-01T00:01:00Z"));
-const offset = Duration.Hours(1);
+const ahead = Duration.Hours(-2);
+const behind = Duration.Hours(5);
 
 describe("DateFormatter", () => {
   test("datetime", () => {
@@ -12,7 +13,8 @@ describe("DateFormatter", () => {
   });
 
   test("datetime with offset", () => {
-    expect(DateFormatter.datetime(now, offset)).toEqual("2023/01/01 01:01");
+    expect(DateFormatter.datetime(now, ahead)).toEqual("2023/01/01 02:01");
+    expect(DateFormatter.datetime(now, behind)).toEqual("2022/12/31 19:01");
   });
 
   test("date", () => {
@@ -20,7 +22,8 @@ describe("DateFormatter", () => {
   });
 
   test("date with offset", () => {
-    expect(DateFormatter.date(now, offset)).toEqual("2023/01/01");
+    expect(DateFormatter.date(now, ahead)).toEqual("2023/01/01");
+    expect(DateFormatter.date(now, behind)).toEqual("2022/12/31");
   });
 
   test("relative - just now", () => {
@@ -67,7 +70,17 @@ describe("DateFormatter", () => {
     expect(DateFormatter.relative(now, now.add(Duration.Minutes(174)))).toEqual("in 2 hours");
   });
 
-  test("relative - with offset", () => {
-    expect(DateFormatter.relative(now, now.add(Duration.Hours(1)), offset)).toEqual("in 2 hours");
+  test("relative - just below a unit - ago", () => {
+    expect(DateFormatter.relative(now, now.subtract(Duration.Ms(59_999)))).toEqual("just now");
+    expect(DateFormatter.relative(now, now.subtract(Duration.Seconds(3_599)))).toEqual("59 minutes ago");
+    expect(DateFormatter.relative(now, now.subtract(Duration.Minutes(1_439)))).toEqual("23 hours ago");
+    expect(DateFormatter.relative(now, now.subtract(Duration.Minutes(2_879)))).toEqual("1 day ago");
+  });
+
+  test("relative - just below a unit - in", () => {
+    expect(DateFormatter.relative(now, now.add(Duration.Ms(59_999)))).toEqual("just now");
+    expect(DateFormatter.relative(now, now.add(Duration.Seconds(3_599)))).toEqual("in 59 minutes");
+    expect(DateFormatter.relative(now, now.add(Duration.Minutes(1_439)))).toEqual("in 23 hours");
+    expect(DateFormatter.relative(now, now.add(Duration.Minutes(2_879)))).toEqual("in 1 day");
   });
 });
