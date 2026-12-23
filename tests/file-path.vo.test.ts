@@ -13,19 +13,15 @@ describe("FilePathRelative", () => {
   });
 
   test("fromString", () => {
-    expect({
-      path: FilePathRelative.fromString("tmp/file.txt").get(),
-      directory: FilePathRelative.fromString("tmp/file.txt").getDirectory(),
-      filename: FilePathRelative.fromString("tmp/file.txt").getFilename().get(),
-    }).toEqual({
-      path: "tmp/file.txt",
-      directory: v.parse(DirectoryPathRelativeSchema, "tmp"),
-      filename: "file.txt",
-    });
+    const path = FilePathRelative.fromString("tmp/file.txt");
+
+    expect(path.get()).toEqual("tmp/file.txt");
+    expect(path.getDirectory()).toEqual(v.parse(DirectoryPathRelativeSchema, "tmp"));
+    expect(path.getFilename().get()).toEqual("file.txt");
   });
 
   test("rejects absolute paths", () => {
-    expect(() => FilePathRelative.fromString("/tmp/file.txt")).toThrow();
+    expect(() => FilePathRelative.fromString("/tmp/file.txt")).toThrow("file.path.relative.leading.slash");
   });
 
   test("withFilename", () => {
@@ -61,19 +57,17 @@ describe("FilePathAbsolute", () => {
   });
 
   test("fromString", () => {
-    expect({
-      path: FilePathAbsolute.fromString("/avatar.webp").get(),
-      directory: FilePathAbsolute.fromString("/avatar.webp").getDirectory(),
-      filename: FilePathAbsolute.fromString("/avatar.webp").getFilename().get(),
-    }).toEqual({
-      path: "/avatar.webp",
-      directory: v.parse(DirectoryPathAbsoluteSchema, "/"),
-      filename: "avatar.webp",
-    });
+    const path = FilePathAbsolute.fromString("/avatar.webp");
+
+    expect(path.get()).toEqual("/avatar.webp");
+    expect(path.getDirectory()).toEqual(v.parse(DirectoryPathAbsoluteSchema, "/"));
+    expect(path.getFilename().get()).toEqual("avatar.webp");
   });
 
   test("rejects relative paths", () => {
-    expect(() => FilePathAbsolute.fromString("var/uploads/avatar.webp")).toThrow();
+    expect(() => FilePathAbsolute.fromString("var/uploads/avatar.webp")).toThrow(
+      "file.path.absolute.leading.slash",
+    );
   });
 
   test("withFilename", () => {

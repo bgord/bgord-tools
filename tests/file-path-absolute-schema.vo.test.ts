@@ -5,14 +5,17 @@ import { FilePathAbsoluteSchema } from "../src/file-path-absolute-schema.vo";
 
 describe("FilePathAbsoluteSchema", () => {
   test("happy path", () => {
-    expect({
-      directory: v.parse(FilePathAbsoluteSchema, "/avatar.webp").directory,
-      filename: v.parse(FilePathAbsoluteSchema, "/avatar.webp").filename.get(),
-    }).toEqual({ directory: v.parse(DirectoryPathAbsoluteSchema, "/"), filename: "avatar.webp" });
-    expect({
-      directory: v.parse(FilePathAbsoluteSchema, "/var/uploads/avatar.webp").directory,
-      filename: v.parse(FilePathAbsoluteSchema, "/var/uploads/avatar.webp").filename.get(),
-    }).toEqual({ directory: v.parse(DirectoryPathAbsoluteSchema, "/var/uploads"), filename: "avatar.webp" });
+    const path = v.parse(FilePathAbsoluteSchema, "/var/uploads/avatar.webp");
+
+    expect(path.directory).toEqual(v.parse(DirectoryPathAbsoluteSchema, "/var/uploads"));
+    expect(path.filename.get()).toEqual("avatar.webp");
+  });
+
+  test("happy path - root directory", () => {
+    const path = v.parse(FilePathAbsoluteSchema, "/avatar.webp");
+
+    expect(path.directory).toEqual(v.parse(DirectoryPathAbsoluteSchema, "/"));
+    expect(path.filename.get()).toEqual("avatar.webp");
   });
 
   test("rejects non-string - number", () => {
@@ -45,24 +48,19 @@ describe("FilePathAbsoluteSchema", () => {
     );
   });
 
-  test("single-segment path keeps root directory", () => {
-    expect({
-      directory: v.parse(FilePathAbsoluteSchema, "/avatar.webp").directory,
-      filename: v.parse(FilePathAbsoluteSchema, "/avatar.webp").filename.get(),
-    }).toEqual({ directory: v.parse(DirectoryPathAbsoluteSchema, "/"), filename: "avatar.webp" });
-  });
-
   test("delegated failures", () => {
     const invalid = [
-      "/var/./avatar.webp",
-      "/var/../avatar.webp",
-      "/var/\u0000/uploads/avatar.webp",
-      "/var/uploads/",
-      "/var/uploads/avatar",
-      "/var/upload s/avatar.webp",
-    ];
-    for (const value of invalid) {
-      expect(() => v.parse(FilePathAbsoluteSchema, value)).toThrow();
+      ["/var/./avatar.webp", "directory.path.absolute.bad.segments"],
+      ["/var/../avatar.webp", "directory.path.absolute.bad.segments"],
+      ["/var/\u0000/uploads/avatar.webp", "directory.path.absolute.bad.segments"],
+      ["/var/uploads/avatar", "filename.from.string.invalid"],
+      ["/var/uploads/avatar name.webp", "basename.bad.chars"],
+      ["/var/upload s/avatar.webp", "directory.path.absolute.bad.segments"],
+    ] as const;
+
+    for (const [value, message] of invalid) {
+      expect(() => v.parse(FilePathAbsoluteSchema, value)).toThrow(message);
+      expect(v.safeParse(FilePathAbsoluteSchema, value).success).toEqual(false);
     }
   });
 });

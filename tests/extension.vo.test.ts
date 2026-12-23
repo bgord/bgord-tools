@@ -7,7 +7,7 @@ describe("Extension", () => {
     expect(v.safeParse(Extension, "webp").success).toEqual(true);
     expect(v.safeParse(Extension, "jpg").success).toEqual(true);
     expect(v.safeParse(Extension, "7z").success).toEqual(true);
-    expect(v.safeParse(Extension, ".PNG").success).toEqual(true);
+    expect<string>(v.parse(Extension, ".PNG")).toEqual("png");
     expect(v.safeParse(Extension, "a".repeat(16)).success).toEqual(true);
   });
 
@@ -24,8 +24,8 @@ describe("Extension", () => {
   });
 
   test("accepts single char", () => {
-    expect(v.parse(Extension, "c")).toEqual(v.parse(Extension, "c"));
-    expect(v.parse(Extension, ".h")).toEqual(v.parse(Extension, "h"));
+    expect<string>(v.parse(Extension, "c")).toEqual("c");
+    expect<string>(v.parse(Extension, ".h")).toEqual("h");
   });
 
   test("rejects single dot", () => {

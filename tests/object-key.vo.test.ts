@@ -11,6 +11,7 @@ describe("ObjectKey", () => {
       "users/abc_def/avatar-1.2_3.webp",
       "env.prod/users/a_b-c/avatar.webp",
     ];
+
     for (const key of valid) {
       expect(v.safeParse(ObjectKey, key).success).toEqual(true);
     }

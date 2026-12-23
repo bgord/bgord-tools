@@ -18,16 +18,16 @@ export const DirectoryPathAbsoluteSchema = v.pipe(
   v.minLength(1, DirectoryPathAbsoluteError.Empty),
   v.maxLength(512, DirectoryPathAbsoluteError.TooLong),
   v.check((value) => value.startsWith("/"), DirectoryPathAbsoluteError.LeadingSlash),
-  v.check((value) => (value === "/" ? true : !value.endsWith("/")), DirectoryPathAbsoluteError.TrailingSlash),
-  v.check((value) => {
-    if (value === "/") return true;
-
-    const segments = value.slice(1).split("/");
-
-    return segments.every(
-      (segment) => DIRECTORY_PATH_ABSOLUTE_CHARS.test(segment) && !DOT_SEGMENTS.includes(segment),
-    );
-  }, DirectoryPathAbsoluteError.BadSegments),
+  v.check((value) => value === "/" || !value.endsWith("/"), DirectoryPathAbsoluteError.TrailingSlash),
+  v.check(
+    (value) =>
+      value === "/" ||
+      value
+        .slice(1)
+        .split("/")
+        .every((segment) => DIRECTORY_PATH_ABSOLUTE_CHARS.test(segment) && !DOT_SEGMENTS.includes(segment)),
+    DirectoryPathAbsoluteError.BadSegments,
+  ),
   v.brand("DirectoryPathAbsoluteSchema"),
 );
 

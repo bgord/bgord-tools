@@ -18,7 +18,7 @@ export const Extension = v.pipe(
   v.transform((value) => value.replace(LEADING_DOT_FILE, "")),
   v.minLength(1, ExtensionError.Empty),
   v.maxLength(16, ExtensionError.TooLong),
-  v.check((value) => EXTENSION_WHITELIST.test(value), ExtensionError.BadChars),
+  v.regex(EXTENSION_WHITELIST, ExtensionError.BadChars),
   v.brand("Extension"),
 );
 

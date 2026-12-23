@@ -5,18 +5,24 @@ import { FilePathRelativeSchema } from "../src/file-path-relative-schema.vo";
 
 describe("FilePathRelativeSchema", () => {
   test("happy path", () => {
-    expect({
-      directory: v.parse(FilePathRelativeSchema, "tmp/file.txt").directory,
-      filename: v.parse(FilePathRelativeSchema, "tmp/file.txt").filename.get(),
-    }).toEqual({ directory: v.parse(DirectoryPathRelativeSchema, "tmp"), filename: "file.txt" });
-    expect({
-      directory: v.parse(FilePathRelativeSchema, "a/b/c/avatar.webp").directory,
-      filename: v.parse(FilePathRelativeSchema, "a/b/c/avatar.webp").filename.get(),
-    }).toEqual({ directory: v.parse(DirectoryPathRelativeSchema, "a/b/c"), filename: "avatar.webp" });
-    expect({
-      directory: v.parse(FilePathRelativeSchema, "dir/sub/archive.tar.gz").directory,
-      filename: v.parse(FilePathRelativeSchema, "dir/sub/archive.tar.gz").filename.get(),
-    }).toEqual({ directory: v.parse(DirectoryPathRelativeSchema, "dir/sub"), filename: "archive.tar.gz" });
+    const path = v.parse(FilePathRelativeSchema, "tmp/file.txt");
+
+    expect(path.directory).toEqual(v.parse(DirectoryPathRelativeSchema, "tmp"));
+    expect(path.filename.get()).toEqual("file.txt");
+  });
+
+  test("happy path - nested directories", () => {
+    const path = v.parse(FilePathRelativeSchema, "a/b/c/avatar.webp");
+
+    expect(path.directory).toEqual(v.parse(DirectoryPathRelativeSchema, "a/b/c"));
+    expect(path.filename.get()).toEqual("avatar.webp");
+  });
+
+  test("happy path - dot in basename", () => {
+    const path = v.parse(FilePathRelativeSchema, "dir/sub/archive.tar.gz");
+
+    expect(path.directory).toEqual(v.parse(DirectoryPathRelativeSchema, "dir/sub"));
+    expect(path.filename.get()).toEqual("archive.tar.gz");
   });
 
   test("rejects non-string - null", () => {
@@ -55,15 +61,17 @@ describe("FilePathRelativeSchema", () => {
 
   test("delegated failures", () => {
     const invalid = [
-      "tmp/./file.txt",
-      "tmp/../file.txt",
-      "tmp/\u0000/sub/file.txt",
-      "my dir/file.txt",
-      "tmp/file",
-      "tmp/file name.txt",
-    ];
-    for (const value of invalid) {
-      expect(() => v.parse(FilePathRelativeSchema, value)).toThrow();
+      ["tmp/./file.txt", "directory.path.relative.bad.segments"],
+      ["tmp/../file.txt", "directory.path.relative.bad.segments"],
+      ["tmp/\u0000/sub/file.txt", "directory.path.relative.bad.segments"],
+      ["my dir/file.txt", "directory.path.relative.bad.segments"],
+      ["tmp/file", "filename.from.string.invalid"],
+      ["tmp/file name.txt", "basename.bad.chars"],
+    ] as const;
+
+    for (const [value, message] of invalid) {
+      expect(() => v.parse(FilePathRelativeSchema, value)).toThrow(message);
+      expect(v.safeParse(FilePathRelativeSchema, value).success).toEqual(false);
     }
   });
 });

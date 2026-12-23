@@ -1,5 +1,6 @@
 import * as v from "valibot";
 import { DirectoryPathAbsoluteSchema } from "./directory-path-absolute.vo";
+import { FilenameFromString } from "./filename-from-string.vo";
 import { Filename } from "./filename.vo";
 
 export const FilePathAbsoluteSchemaError = {
@@ -16,13 +17,17 @@ export const FilePathAbsoluteSchema = v.pipe(
   v.check((value) => value.startsWith("/"), FilePathAbsoluteSchemaError.LeadingSlash),
   v.check((value) => !value.endsWith("/"), FilePathAbsoluteSchemaError.TrailingSlash),
   v.check((value) => !value.includes("\\"), FilePathAbsoluteSchemaError.BackslashForbidden),
-  v.transform((normalized) => {
-    const index = normalized.lastIndexOf("/");
-    const directoryCandidate = index === 0 ? "/" : normalized.slice(0, index);
-    const filenameCandidate = normalized.slice(index + 1);
-    const directory = v.parse(DirectoryPathAbsoluteSchema, directoryCandidate);
-    const filename = Filename.fromString(filenameCandidate);
-    return { directory, filename };
+  v.transform((value) => {
+    const index = value.lastIndexOf("/");
+
+    return { directory: value.slice(0, index) || "/", filename: value.slice(index + 1) };
+  }),
+  v.object({
+    directory: DirectoryPathAbsoluteSchema,
+    filename: v.pipe(
+      FilenameFromString,
+      v.transform(({ basename, extension }) => Filename.fromPartsSafe(basename, extension)),
+    ),
   }),
   v.brand("FilePathAbsoluteSchema"),
 );

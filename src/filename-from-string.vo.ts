@@ -18,11 +18,9 @@ export const FilenameFromString = v.pipe(
   v.transform((value) => {
     const index = value.lastIndexOf(".");
 
-    const basename = v.parse(Basename, value.slice(0, index));
-    const extension = v.parse(Extension, value.slice(index + 1));
-
-    return { basename, extension };
+    return { basename: value.slice(0, index), extension: value.slice(index + 1) };
   }),
+  v.object({ basename: Basename, extension: Extension }),
 );
 
 export type FilenameFromStringType = v.InferOutput<typeof FilenameFromString>;

@@ -1,5 +1,6 @@
 import * as v from "valibot";
 import { DirectoryPathRelativeSchema } from "./directory-path-relative.vo";
+import { FilenameFromString } from "./filename-from-string.vo";
 import { Filename } from "./filename.vo";
 
 export const FilePathRelativeSchemaError = {
@@ -18,13 +19,17 @@ export const FilePathRelativeSchema = v.pipe(
   v.check((value) => !value.endsWith("/"), FilePathRelativeSchemaError.TrailingSlash),
   v.check((value) => !value.includes("\\"), FilePathRelativeSchemaError.BackslashForbidden),
   v.check((value) => value.includes("/"), FilePathRelativeSchemaError.RequiresDirectory),
-  v.transform((normalized) => {
-    const lastSlashIndex = normalized.lastIndexOf("/");
-    const directoryCandidate = normalized.slice(0, lastSlashIndex);
-    const filenameCandidate = normalized.slice(lastSlashIndex + 1);
-    const directory = v.parse(DirectoryPathRelativeSchema, directoryCandidate);
-    const filename = Filename.fromString(filenameCandidate);
-    return { directory, filename };
+  v.transform((value) => {
+    const index = value.lastIndexOf("/");
+
+    return { directory: value.slice(0, index), filename: value.slice(index + 1) };
+  }),
+  v.object({
+    directory: DirectoryPathRelativeSchema,
+    filename: v.pipe(
+      FilenameFromString,
+      v.transform(({ basename, extension }) => Filename.fromPartsSafe(basename, extension)),
+    ),
   }),
   v.brand("FilePathRelativeSchema"),
 );

@@ -45,6 +45,11 @@ describe("FilenameFromString", () => {
     expect(() => v.parse(FilenameFromString, "name.")).toThrow("filename.from.string.invalid");
   });
 
+  test("delegated failures", () => {
+    expect(v.safeParse(FilenameFromString, "a b.png").issues?.[0]?.message).toEqual("basename.bad.chars");
+    expect(v.safeParse(FilenameFromString, "avatar.p-g").issues?.[0]?.message).toEqual("extension.bad.chars");
+  });
+
   test("rejects only an extension", () => {
     expect(() => v.parse(FilenameFromString, ".png")).toThrow("filename.from.string.invalid");
   });

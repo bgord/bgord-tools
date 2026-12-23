@@ -10,6 +10,7 @@ describe("IbanSchema", () => {
       "DE44 5001 0517 5407 3249 31",
       "GB82WEST12345698765432",
     ];
+
     for (const value of cases) {
       expect(v.safeParse(IbanSchema, value).success).toEqual(true);
     }
@@ -43,6 +44,7 @@ describe("IbanSchema", () => {
       "PL61 1090 1014 0000 0712 1981 2874 00000 00",
       "PL61 1090 1014 $000 0712 1981 2874",
     ];
+
     for (const value of invalid) {
       expect(() => v.parse(IbanSchema, value)).toThrow("iban.schema.invalid");
     }

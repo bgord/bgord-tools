@@ -51,11 +51,10 @@ export class Filename {
   }
 
   withAffixSafe(affix: FilenameAffixType, strategy: FilenameAffixStrategy): Filename {
-    if (strategy === FilenameAffixStrategy.prefix) {
-      return new Filename(v.parse(Basename, `${affix}${this.basename}`), this.extension);
-    }
+    const basename =
+      strategy === FilenameAffixStrategy.prefix ? `${affix}${this.basename}` : `${this.basename}${affix}`;
 
-    return new Filename(v.parse(Basename, `${this.basename}${affix}`), this.extension);
+    return this.withBasename(v.parse(Basename, basename));
   }
 
   withSuffix(candidate: string): Filename {

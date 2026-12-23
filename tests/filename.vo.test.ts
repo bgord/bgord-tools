@@ -3,7 +3,6 @@ import * as v from "valibot";
 import { Basename } from "../src/basename.vo";
 import { Extension } from "../src/extension.vo";
 import { FilenameAffix, FilenameAffixStrategy } from "../src/filename-affix.vo";
-import { FilenameFromStringError } from "../src/filename-from-string.vo";
 import { Filename } from "../src/filename.vo";
 
 describe("Filename", () => {
@@ -19,9 +18,9 @@ describe("Filename", () => {
   });
 
   test("fromString rejects invalid input", () => {
-    expect(() => Filename.fromString("avatar")).toThrow(FilenameFromStringError.Invalid);
-    expect(() => Filename.fromString(".env")).toThrow(FilenameFromStringError.Invalid);
-    expect(() => Filename.fromString("name.")).toThrow(FilenameFromStringError.Invalid);
+    expect(() => Filename.fromString("avatar")).toThrow("filename.from.string.invalid");
+    expect(() => Filename.fromString(".env")).toThrow("filename.from.string.invalid");
+    expect(() => Filename.fromString("name.")).toThrow("filename.from.string.invalid");
   });
 
   test("get", () => {

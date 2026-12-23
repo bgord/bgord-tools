@@ -5,6 +5,7 @@ import { DirectoryPathAbsoluteSchema } from "../src/directory-path-absolute.vo";
 describe("DirectoryPathAbsoluteSchema", () => {
   test("happy path", () => {
     const valid = ["/tmp/app/users", "/", "/ok.png", "/node_modules/@bgord"];
+
     for (const value of valid) {
       expect(v.safeParse(DirectoryPathAbsoluteSchema, value)).toMatchObject({ success: true, output: value });
     }
@@ -59,13 +60,13 @@ describe("DirectoryPathAbsoluteSchema", () => {
   });
 
   test("rejects dot segment", () => {
-    expect(() => v.parse(DirectoryPathAbsoluteSchema, "/tmp/../etc")).toThrow(
+    expect(() => v.parse(DirectoryPathAbsoluteSchema, "/tmp/./users")).toThrow(
       "directory.path.absolute.bad.segments",
     );
   });
 
   test("rejects double-dot segment", () => {
-    expect(() => v.parse(DirectoryPathAbsoluteSchema, "/tmp/./users")).toThrow(
+    expect(() => v.parse(DirectoryPathAbsoluteSchema, "/tmp/../etc")).toThrow(
       "directory.path.absolute.bad.segments",
     );
   });
