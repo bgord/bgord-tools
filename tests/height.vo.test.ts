@@ -34,7 +34,6 @@ describe("Height", () => {
     const height = Height.fromCentimeters(180);
 
     expect(height.toCentimeters()).toEqual(180);
-    expect(height.toCentimeters()).toEqual(180);
     expect(Height.fromMillimeters(1804).toCentimeters()).toEqual(180.4);
   });
 

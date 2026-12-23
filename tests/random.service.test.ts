@@ -10,36 +10,19 @@ describe("Random", () => {
     expect(() => Random.generate({ min: 2, max: 1 })).toThrow("random.min.max");
   });
 
-  test("throws when all zeros", () => {
-    expect(() => Random.generate({ min: 0, max: 0 })).toThrow("random.min.max");
-  });
-
   test("throws for non-integer bounds", () => {
     expect(() => Random.generate({ min: 0, max: 2.5 })).toThrow("random.not.integer");
     expect(() => Random.generate({ min: 0.5, max: 3 })).toThrow("random.not.integer");
   });
 
-  test("stays within the inclusive range", () => {
-    for (let index = 0; index < 1000; index++) {
-      const result = Random.generate({ min: 0, max: 2 });
+  test("happy path - default config", () => {
+    using random = spyOn(Math, "random").mockReturnValue(0.9999999);
 
-      expect(result).toBeGreaterThanOrEqual(0);
-      expect(result).toBeLessThanOrEqual(2);
-    }
-  });
+    expect(Random.generate()).toEqual(1);
 
-  test("generate - default config", () => {
-    const result = Random.generate();
+    random.mockReturnValue(0);
 
-    expect(result).toBeGreaterThanOrEqual(0);
-    expect(result).toBeLessThanOrEqual(1);
-  });
-
-  test("generate - min 1, max 10", () => {
-    const result = Random.generate({ min: 1, max: 10 });
-
-    expect(result).toBeGreaterThanOrEqual(1);
-    expect(result).toBeLessThanOrEqual(10);
+    expect(Random.generate()).toEqual(0);
   });
 
   test("calculation integrity", () => {

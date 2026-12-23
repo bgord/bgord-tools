@@ -2,13 +2,9 @@ import { describe, expect, test } from "bun:test";
 import * as v from "valibot";
 import { DivisionFactor } from "../src/division-factor.vo";
 import { MultiplicationFactor } from "../src/multiplication-factor.vo";
-import { RoundingDecimalStrategy } from "../src/rounding-decimal.strategy";
 import { RoundingUpStrategy } from "../src/rounding-up.strategy";
 import { WeightGrams } from "../src/weight-grams.vo";
 import { Weight } from "../src/weight.vo";
-
-const twoDecimals = new RoundingDecimalStrategy(2);
-const threeDecimals = new RoundingDecimalStrategy(3);
 
 const factor = v.parse(DivisionFactor, 3);
 
@@ -28,25 +24,39 @@ describe("Weight", () => {
   });
 
   test("toKilograms", () => {
-    expect(Weight.fromKilograms(10, threeDecimals).toKilograms()).toEqual(10);
+    expect(Weight.fromKilograms(10).toKilograms()).toEqual(10);
     expect(Weight.fromGrams(1500).toKilograms()).toEqual(1.5);
     expect(Weight.fromGrams(100).toKilograms()).toEqual(0.1);
   });
 
   test("format", () => {
-    expect(Weight.fromKilograms(12.5, twoDecimals).format()).toEqual("12500 g");
+    expect(Weight.fromKilograms(12.5).format()).toEqual("12500 g");
   });
 
-  test("operations", () => {
-    const a = Weight.fromGrams(19_600);
-    const b = a.add(Weight.fromKilograms(0.7));
+  test("add", () => {
+    expect(Weight.fromGrams(19_600).add(Weight.fromKilograms(0.7)).get()).toEqual(
+      v.parse(WeightGrams, 20_300),
+    );
+  });
 
-    expect(b.get()).toEqual(v.parse(WeightGrams, 20_300));
-    expect(Weight.fromGrams(1_000).subtract(Weight.fromGrams(2_000)).get()).toEqual(v.parse(WeightGrams, 0));
+  test("subtract", () => {
+    expect(Weight.fromGrams(2_000).subtract(Weight.fromGrams(500)).get()).toEqual(
+      v.parse(WeightGrams, 1_500),
+    );
     expect(Weight.fromGrams(1_000).subtract(Weight.fromGrams(1_000)).get()).toEqual(v.parse(WeightGrams, 0));
+  });
+
+  test("subtract - clamps to zero", () => {
+    expect(Weight.fromGrams(1_000).subtract(Weight.fromGrams(2_000)).get()).toEqual(v.parse(WeightGrams, 0));
+  });
+
+  test("multiply", () => {
     expect(Weight.fromGrams(1_001).multiply(v.parse(MultiplicationFactor, 0.5)).get()).toEqual(
       v.parse(WeightGrams, 501),
     );
+  });
+
+  test("divide", () => {
     expect(Weight.fromGrams(1_999).divide(factor).get()).toEqual(v.parse(WeightGrams, 666));
   });
 

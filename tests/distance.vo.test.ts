@@ -107,7 +107,6 @@ describe("Distance", () => {
 
   test("toMiles", () => {
     expect(Distance.fromMeters(1_609_344).toMiles()).toEqual(1000);
-    // Metres are stored as integers, so a single mile does not round-trip exactly
     expect(Distance.fromMiles(1).toMiles()).toBeCloseTo(1, 3);
   });
 

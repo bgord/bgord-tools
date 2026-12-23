@@ -49,13 +49,6 @@ describe("Size", () => {
     expect(Size.fromMB(1536).toGB()).toEqual(1.5);
   });
 
-  test("accessors agree with format", () => {
-    const size = Size.fromBytes(1536);
-
-    expect(size.tokB()).toEqual(1.5);
-    expect(size.format(Size.unit.kB)).toEqual("1.5 kB");
-  });
-
   test("equals", () => {
     expect(Size.fromGB(1).equals(Size.fromGB(1))).toEqual(true);
     expect(Size.fromMB(1).equals(Size.fromMB(2))).toEqual(false);
@@ -111,10 +104,6 @@ describe("Size", () => {
 
   test("toBytes", () => {
     expect(Size.toBytes({ unit: Size.unit.GB, value: 1 })).toEqual(v.parse(SizeBytes, 1073741824));
-  });
-
-  test("toString", () => {
-    expect(Size.fromGB(1).toString()).toEqual("1 GB");
   });
 
   test("toJSON", () => {

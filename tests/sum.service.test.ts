@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { Sum } from "../src/sum.service";
 
 describe("Sum", () => {
-  describe("naive", () => {
+  test("naive", () => {
     expect(Sum.of([1])).toEqual(1);
     expect(Sum.of([1, 2])).toEqual(3);
     expect(Sum.of([1, 3, 6])).toEqual(10);
@@ -13,14 +13,9 @@ describe("Sum", () => {
   });
 
   test("precise", () => {
-    const values = [1e12, ...Array.from({ length: 1000 }, () => 1e-3)];
-    const naive = Sum.of(values);
-    const expected = 1e12 + 1;
+    const values = [1e100, 1, -1e100];
 
-    const precise = Sum.precise(values);
-
-    expect(precise).toBeCloseTo(expected, 9);
-    expect(naive).toBeCloseTo(expected, 1);
-    expect(Math.abs(precise - expected)).toBeLessThanOrEqual(Math.abs(naive - expected));
+    expect(Sum.of(values)).toEqual(0);
+    expect(Sum.precise(values)).toEqual(1);
   });
 });
