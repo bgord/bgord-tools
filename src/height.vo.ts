@@ -28,7 +28,7 @@ export class Height {
   }
 
   static zero(): Height {
-    return Height.fromMillimetersSafe(Height.ZERO);
+    return new Height(Height.ZERO);
   }
 
   get(): HeightMillimetersType {

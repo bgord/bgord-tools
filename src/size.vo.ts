@@ -15,22 +15,18 @@ export class Size {
   private readonly unit: SizeUnitEnum;
   private readonly bytes: SizeBytesType;
 
-  private static readonly KB_MULTIPLIER = 1024;
-  private static readonly MB_MULTIPLIER = 1024 * Size.KB_MULTIPLIER;
-  private static readonly GB_MULTIPLIER = 1024 * Size.MB_MULTIPLIER;
-
   private static readonly MULTIPLIERS: Record<SizeUnitEnum, number> = {
     [SizeUnitEnum.b]: 1,
-    [SizeUnitEnum.kB]: Size.KB_MULTIPLIER,
-    [SizeUnitEnum.MB]: Size.MB_MULTIPLIER,
-    [SizeUnitEnum.GB]: Size.GB_MULTIPLIER,
+    [SizeUnitEnum.kB]: 1024,
+    [SizeUnitEnum.MB]: 1024 ** 2,
+    [SizeUnitEnum.GB]: 1024 ** 3,
   };
 
   private static readonly FORMAT_ROUND = new RoundingDecimalStrategy(2);
 
   private constructor(config: SizeConfigType) {
     this.unit = config.unit;
-    this.bytes = this.calculateBytes(config.value, config.unit);
+    this.bytes = v.parse(SizeBytes, config.value * Size.MULTIPLIERS[config.unit]);
   }
 
   static fromBytes(value: SizeConfigType["value"]): Size {
@@ -90,10 +86,6 @@ export class Size {
   }
 
   static readonly unit = SizeUnitEnum;
-
-  private calculateBytes(value: SizeConfigType["value"], unit: SizeUnitEnum): SizeBytesType {
-    return v.parse(SizeBytes, value * Size.MULTIPLIERS[unit]);
-  }
 
   toString(): string {
     return this.format(this.unit);

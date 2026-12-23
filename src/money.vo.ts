@@ -21,7 +21,7 @@ export class Money {
   }
 
   static zero(): Money {
-    return Money.fromAmount(0);
+    return new Money(Money.ZERO);
   }
 
   getAmount(): MoneyAmountType {
