@@ -40,10 +40,6 @@ describe("Minute", () => {
     expect(Minute.max().get()).toEqual(v.parse(MinuteValue, 59));
   });
 
-  test("get", () => {
-    expect(FIVE.get()).toEqual(v.parse(MinuteValue, 5));
-  });
-
   test("equals", () => {
     expect(FIVE.equals(FIVE)).toEqual(true);
     expect(FIVE.equals(TEN)).toEqual(false);

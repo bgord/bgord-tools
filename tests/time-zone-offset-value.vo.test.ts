@@ -4,15 +4,15 @@ import { TimeZoneOffsetValue } from "../src/time-zone-offset-value.vo";
 
 describe("TimeZoneOffsetValue", () => {
   test("happy path", () => {
-    expect(v.safeParse(TimeZoneOffsetValue, "720").success).toEqual(true);
-    expect(v.safeParse(TimeZoneOffsetValue, "-840").success).toEqual(true);
-    expect(v.safeParse(TimeZoneOffsetValue, "0").success).toEqual(true);
+    expect<number>(v.parse(TimeZoneOffsetValue, "720")).toEqual(720);
+    expect<number>(v.parse(TimeZoneOffsetValue, "-840")).toEqual(-840);
+    expect<number>(v.parse(TimeZoneOffsetValue, "0")).toEqual(0);
   });
 
   test("accepts numbers", () => {
-    expect(v.parse(TimeZoneOffsetValue, 720)).toEqual(v.parse(TimeZoneOffsetValue, 720));
-    expect(v.parse(TimeZoneOffsetValue, -840)).toEqual(v.parse(TimeZoneOffsetValue, -840));
-    expect(v.parse(TimeZoneOffsetValue, 0)).toEqual(v.parse(TimeZoneOffsetValue, 0));
+    expect<number>(v.parse(TimeZoneOffsetValue, 720)).toEqual(720);
+    expect<number>(v.parse(TimeZoneOffsetValue, -840)).toEqual(-840);
+    expect<number>(v.parse(TimeZoneOffsetValue, 0)).toEqual(0);
   });
 
   test("rejects - fractions", () => {

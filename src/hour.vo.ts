@@ -20,7 +20,7 @@ export class Hour {
     return new Hour(v.parse(HourValue, candidate));
   }
 
-  static fromValueSafe(candidate: HourValueType) {
+  static fromValueSafe(candidate: HourValueType): Hour {
     return new Hour(candidate);
   }
 

@@ -5,6 +5,7 @@ import { Timezone } from "../src/timezone.vo";
 describe("Timezone", () => {
   test("happy path", () => {
     const valid = ["UTC", "America/New_York", "Europe/London", "Asia/Tokyo"];
+
     for (const value of valid) {
       expect(v.safeParse(Timezone, value).success).toEqual(true);
     }
@@ -28,6 +29,7 @@ describe("Timezone", () => {
 
   test("rejects invalid timezones", () => {
     const invalid = ["invalid-timezone", "Moon/Base1", "GMT+25"];
+
     for (const value of invalid) {
       expect(() => v.parse(Timezone, value)).toThrow("timezone.invalid");
     }
@@ -35,6 +37,7 @@ describe("Timezone", () => {
 
   test("rejects offset timezones", () => {
     const invalid = ["+02:00", "-05:00", "+02"];
+
     for (const value of invalid) {
       expect(() => v.parse(Timezone, value)).toThrow("timezone.invalid");
     }

@@ -38,10 +38,6 @@ describe("Hour", () => {
     expect(Hour.max().get()).toEqual(v.parse(HourValue, 23));
   });
 
-  test("get", () => {
-    expect(FIVE.get()).toEqual(v.parse(HourValue, 5));
-  });
-
   test("equals", () => {
     expect(FIVE.equals(FIVE)).toEqual(true);
     expect(FIVE.equals(THIRTEEN)).toEqual(false);
@@ -65,7 +61,6 @@ describe("Hour", () => {
     expect(hours.length).toEqual(24);
     expect(hours[0]?.get()).toEqual(v.parse(HourValue, 0));
     expect(hours[23]?.get()).toEqual(v.parse(HourValue, 23));
-    expect(Hour.list()).toEqual(hours);
   });
 
   test("toString", () => {

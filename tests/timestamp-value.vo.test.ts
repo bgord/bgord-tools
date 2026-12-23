@@ -5,7 +5,7 @@ import { TimestampValue } from "../src/timestamp-value.vo";
 describe("TimestampValue", () => {
   test("happy path", () => {
     expect(v.safeParse(TimestampValue, 0).success).toEqual(true);
-    expect(v.safeParse(TimestampValue, Temporal.Now.instant().epochMilliseconds).success).toEqual(true);
+    expect(v.safeParse(TimestampValue, 1_700_000_000_000).success).toEqual(true);
   });
 
   test("rejects non-number - null", () => {

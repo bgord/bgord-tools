@@ -5,7 +5,8 @@ import { TimestampValue } from "../src/timestamp-value.vo";
 import { Timestamp } from "../src/timestamp.vo";
 import * as mocks from "./mocks";
 
-const now = Temporal.Now.instant().epochMilliseconds;
+const later = mocks.TIME_ZERO.add(Duration.MIN);
+const earlier = mocks.TIME_ZERO.subtract(Duration.MIN);
 
 describe("Timestamp", () => {
   test("fromInstant", () => {
@@ -57,35 +58,32 @@ describe("Timestamp", () => {
   });
 
   test("isBefore", () => {
-    expect(mocks.TIME_ZERO.isBefore(Timestamp.fromNumber(now))).toEqual(true);
-    expect(mocks.TIME_ZERO.isBefore(Timestamp.fromNumber(0))).toEqual(false);
+    expect(mocks.TIME_ZERO.isBefore(later)).toEqual(true);
+    expect(mocks.TIME_ZERO.isBefore(earlier)).toEqual(false);
     expect(mocks.TIME_ZERO.isBefore(mocks.TIME_ZERO)).toEqual(false);
   });
 
   test("isBeforeOrEqual", () => {
-    expect(mocks.TIME_ZERO.isBeforeOrEqual(Timestamp.fromNumber(now))).toEqual(true);
-    expect(mocks.TIME_ZERO.isBeforeOrEqual(Timestamp.fromNumber(0))).toEqual(false);
+    expect(mocks.TIME_ZERO.isBeforeOrEqual(later)).toEqual(true);
+    expect(mocks.TIME_ZERO.isBeforeOrEqual(earlier)).toEqual(false);
     expect(mocks.TIME_ZERO.isBeforeOrEqual(mocks.TIME_ZERO)).toEqual(true);
   });
 
   test("isAfter", () => {
-    expect(mocks.TIME_ZERO.isAfter(Timestamp.fromNumber(0))).toEqual(true);
-    expect(mocks.TIME_ZERO.isAfter(Timestamp.fromNumber(now))).toEqual(false);
+    expect(mocks.TIME_ZERO.isAfter(earlier)).toEqual(true);
+    expect(mocks.TIME_ZERO.isAfter(later)).toEqual(false);
     expect(mocks.TIME_ZERO.isAfter(mocks.TIME_ZERO)).toEqual(false);
   });
 
   test("isAfterOrEqual", () => {
-    expect(mocks.TIME_ZERO.isAfterOrEqual(Timestamp.fromNumber(now))).toEqual(false);
-    expect(mocks.TIME_ZERO.isAfterOrEqual(Timestamp.fromNumber(0))).toEqual(true);
+    expect(mocks.TIME_ZERO.isAfterOrEqual(later)).toEqual(false);
+    expect(mocks.TIME_ZERO.isAfterOrEqual(earlier)).toEqual(true);
     expect(mocks.TIME_ZERO.isAfterOrEqual(mocks.TIME_ZERO)).toEqual(true);
   });
 
   test("equals", () => {
     expect(mocks.TIME_ZERO.equals(mocks.TIME_ZERO)).toEqual(true);
-  });
-
-  test("get", () => {
-    expect(mocks.TIME_ZERO.ms).toEqual(mocks.TIME_ZERO.ms);
+    expect(mocks.TIME_ZERO.equals(later)).toEqual(false);
   });
 
   test("toInstant", () => {
