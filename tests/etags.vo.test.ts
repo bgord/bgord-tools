@@ -61,9 +61,8 @@ describe("WeakETag", () => {
   });
 
   test("returns null for invalid", () => {
-    const invalidValue = "invalid";
-
-    expect(WeakETag.fromHeader(invalidValue)).toEqual(null);
+    expect(WeakETag.fromHeader("invalid")).toEqual(null);
+    expect(WeakETag.fromHeader("123")).toEqual(null);
   });
 
   test("returns null when W/ is not at the start", () => {

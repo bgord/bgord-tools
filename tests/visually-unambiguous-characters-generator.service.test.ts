@@ -4,34 +4,26 @@ import { VisuallyUnambiguousCharactersGenerator } from "../src/visually-unambigu
 
 describe("VisuallyUnambiguousCharactersGenerator", () => {
   test("default length", () => {
-    expect(VisuallyUnambiguousCharactersGenerator.chars).toContain(
-      VisuallyUnambiguousCharactersGenerator.generate(),
-    );
+    using _ = spyOn(Random, "generate").mockReturnValue(0);
+
+    expect(VisuallyUnambiguousCharactersGenerator.generate()).toEqual("a");
   });
 
   test("length of 5", () => {
-    const result = VisuallyUnambiguousCharactersGenerator.generate(5);
+    using _ = spyOn(Random, "generate").mockReturnValue(21);
 
-    expect(result.length).toEqual(5);
-    result.split("").forEach((character) => {
-      expect(VisuallyUnambiguousCharactersGenerator.chars).toContain(character);
-    });
+    expect(VisuallyUnambiguousCharactersGenerator.generate(5)).toEqual("44444");
   });
 
-  test("single characters allowed", () => {
-    VisuallyUnambiguousCharactersGenerator.chars.forEach((character) => expect(character.length).toEqual(1));
-
-    expect(VisuallyUnambiguousCharactersGenerator.chars.length).toBeGreaterThan(0);
+  test("chars", () => {
+    expect(VisuallyUnambiguousCharactersGenerator.chars.join("")).toEqual("abcdefhijkmnoprstwxy34");
   });
 
   test("correct random bounds", () => {
-    using randomSpy = spyOn(Random, "generate").mockReturnValue(0);
+    using randomGenerate = spyOn(Random, "generate").mockReturnValue(0);
 
     VisuallyUnambiguousCharactersGenerator.generate();
 
-    expect(randomSpy).toHaveBeenCalledWith({
-      min: 0,
-      max: VisuallyUnambiguousCharactersGenerator.chars.length - 1,
-    });
+    expect(randomGenerate).toHaveBeenCalledWith({ min: 0, max: 21 });
   });
 });

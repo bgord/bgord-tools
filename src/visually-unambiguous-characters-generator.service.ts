@@ -1,39 +1,11 @@
 import { Random } from "./random.service";
 
 export class VisuallyUnambiguousCharactersGenerator {
-  static readonly chars = Object.freeze([
-    "a",
-    "b",
-    "c",
-    "d",
-    "e",
-    "f",
-    "h",
-    "i",
-    "j",
-    "k",
-    "m",
-    "n",
-    "o",
-    "p",
-    "r",
-    "s",
-    "t",
-    "w",
-    "x",
-    "y",
-    "3",
-    "4",
-  ]);
+  static readonly chars: ReadonlyArray<string> = Object.freeze(Array.from("abcdefhijkmnoprstwxy34"));
 
   static generate(length = 1): string {
-    return Array.from({ length })
-      .map(
-        () =>
-          VisuallyUnambiguousCharactersGenerator.chars[
-            Random.generate({ min: 0, max: VisuallyUnambiguousCharactersGenerator.chars.length - 1 })
-          ],
-      )
-      .join("");
+    const { chars } = VisuallyUnambiguousCharactersGenerator;
+
+    return Array.from({ length }, () => chars[Random.generate({ min: 0, max: chars.length - 1 })]).join("");
   }
 }

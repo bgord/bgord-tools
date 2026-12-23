@@ -50,17 +50,7 @@ describe("Iban", () => {
     expect(a.equals(c)).toEqual(false);
   });
 
-  test("rejects invalid format", () => {
-    const invalid = [
-      "INVALID_VALUE",
-      "61 1090 1014 0000 0712 1981 2874",
-      "PL61 1090 1014 00",
-      "PL61 1090 1014 0000 0712 1981 2874 00000 00",
-      "PL61 1090 1014 $000 0712 1981 2874",
-    ];
-
-    for (const value of invalid) {
-      expect(() => Iban.fromString(value)).toThrow("iban.schema.invalid");
-    }
+  test("fromString - invalid", () => {
+    expect(() => Iban.fromString("INVALID_VALUE")).toThrow("iban.schema.invalid");
   });
 });

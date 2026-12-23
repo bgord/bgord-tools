@@ -2,25 +2,15 @@ import { describe, expect, test } from "bun:test";
 import { batch } from "../src/batch";
 import { Int } from "../src/int.vo";
 
-const size = Int.positive(10);
+const size = Int.positive(2);
 
 describe("batch", () => {
   test("happy path", () => {
-    const strings = Array.from({ length: 25 }, (_, i) => `item-${i}`);
-    const result = batch(strings, size);
-
-    expect(result.length).toEqual(3);
-    expect(result[0]?.length).toEqual(10);
-    expect(result[1]?.length).toEqual(10);
-    expect(result[2]?.length).toEqual(5);
+    expect(batch(["a", "b", "c", "d", "e"], size)).toEqual([["a", "b"], ["c", "d"], ["e"]]);
   });
 
   test("happy path - less than size", () => {
-    const strings = ["a", "b", "c"];
-    const result = batch(strings, size);
-
-    expect(result.length).toEqual(1);
-    expect(result[0]).toEqual(["a", "b", "c"]);
+    expect(batch(["a"], size)).toEqual([["a"]]);
   });
 
   test("empty array", () => {

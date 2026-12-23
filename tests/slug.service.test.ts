@@ -55,6 +55,7 @@ describe("Slug", () => {
   test("custom separators", () => {
     expect(Slug.generate("hello world", "_")).toEqual("hello_world");
     expect(Slug.generate("a b c", "+")).toEqual("a+b+c");
+    expect(Slug.generate("a, b", "--")).toEqual("a--b");
   });
 
   test("empty cases", () => {

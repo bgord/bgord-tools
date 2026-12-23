@@ -3,7 +3,7 @@ import * as v from "valibot";
 import { IbanSchema } from "../src/iban-schema.vo";
 
 describe("IbanSchema", () => {
-  test("normalizes and formats valid IBANs", () => {
+  test("happy path", () => {
     const cases = [
       "PL61 1090 1014 0000 0712 1981 2874",
       "pl61 1090 1014 0000 0712 1981 2874",

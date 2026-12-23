@@ -1,17 +1,10 @@
 export class Slug {
-  // Any letter or any number
-  private static readonly WHITELIST = /[\p{L}\p{N}]/u;
+  // Runs of any letters or any numbers
+  private static readonly WORDS = /[\p{L}\p{N}]+/gu;
 
   static generate(input: string, separator = "-"): string {
-    return (
-      Array.from(input.normalize("NFC"))
-        .map((character) => (Slug.WHITELIST.test(character) ? character : separator))
-        .join("")
-        // Collapse multiple consecutive separators
-        .replaceAll(new RegExp(`\\${separator}+`, "g"), separator)
-        // Trim leading and trailing separators
-        .replaceAll(new RegExp(`^\\${separator}|\\${separator}$`, "g"), "")
-        .toLocaleLowerCase()
-    );
+    const words = input.normalize("NFC").match(Slug.WORDS) ?? [];
+
+    return words.join(separator).toLocaleLowerCase();
   }
 }

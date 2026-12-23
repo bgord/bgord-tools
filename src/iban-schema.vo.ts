@@ -9,7 +9,7 @@ export const IbanSchema = v.pipe(
   v.string(IbanSchemaError.Type),
   v.toUpperCase(),
   v.transform((value) => value.replaceAll(" ", "")),
-  v.check((value) => IBAN_CHARS_WHITELIST.test(value), IbanSchemaError.Invalid),
+  v.regex(IBAN_CHARS_WHITELIST, IbanSchemaError.Invalid),
   v.brand("IbanSchema"),
 );
 

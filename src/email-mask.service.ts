@@ -7,13 +7,6 @@ export class EmailMask {
     const domain = email.slice(separator + 1);
 
     if (local.length <= 2) return `${"*".repeat(local.length)}@${domain}`;
-
-    const firstCharacter = local.at(0);
-    const censoredPart = "*".repeat(local.length - 2);
-    const lastCharacter = local.at(-1);
-
-    const censoredLocal = `${firstCharacter}${censoredPart}${lastCharacter}`;
-
-    return `${censoredLocal}@${domain}`;
+    return `${local.at(0)}${"*".repeat(local.length - 2)}${local.at(-1)}@${domain}`;
   }
 }

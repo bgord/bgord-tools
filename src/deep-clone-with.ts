@@ -3,10 +3,8 @@ import { isPlainObject } from "./is-plain-object";
 export function deepCloneWith<T>(
   value: T,
   replacer: (value: unknown, key?: string) => unknown,
-  options: { allowRootReplace?: boolean } = {},
+  { allowRootReplace = false }: { allowRootReplace?: boolean } = {},
 ): T {
-  const allowRootReplace = options.allowRootReplace ?? false;
-
   function clone(current: unknown, key?: string, isRoot = false): unknown {
     const replaced = replacer(current, key);
 
@@ -18,8 +16,7 @@ export function deepCloneWith<T>(
       const result: Record<string | symbol, unknown> = {};
 
       for (const ownKey of Reflect.ownKeys(current)) {
-        const value = current[ownKey];
-        result[ownKey] = clone(value, typeof ownKey === "string" ? ownKey : undefined);
+        result[ownKey] = clone(current[ownKey], typeof ownKey === "string" ? ownKey : undefined);
       }
       return result;
     }

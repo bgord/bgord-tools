@@ -1,7 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { deepCloneWith } from "../src/deep-clone-with";
-
-const noop = () => undefined;
+import { noop } from "../src/noop.service";
 
 class NonPlain {
   constructor(readonly value: string) {}
@@ -35,7 +34,7 @@ describe("deepCloneWith", () => {
   test("passthrough - symbol keys", () => {
     const symbol = Symbol("public");
 
-    const result = deepCloneWith({ [symbol]: 1 }, () => undefined);
+    const result = deepCloneWith({ [symbol]: 1 }, noop);
 
     expect(result[symbol]).toEqual(1);
   });
