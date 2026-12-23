@@ -105,7 +105,13 @@ describe("Age", () => {
 
   test("fromBirthdate - rejects above upper bound", () => {
     expect(() => Age.fromBirthdate({ birthdate: "1800-01-01T00:00:00Z", now: mocks.TIME_ZERO })).toThrow(
-      "timestamp.invalid",
+      "age.years.invalid",
+    );
+  });
+
+  test("fromBirthdate - before 1970", () => {
+    expect(Age.fromBirthdate({ birthdate: "1960-05-01T00:00:00Z", now: mocks.TIME_ZERO }).get()).toEqual(
+      v.parse(AgeYears, 63),
     );
   });
 

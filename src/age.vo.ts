@@ -1,6 +1,6 @@
 import * as v from "valibot";
 import { AgeYears, AgeYearsConstraints, type AgeYearsType } from "./age-years.vo";
-import { Timestamp } from "./timestamp.vo";
+import type { Timestamp } from "./timestamp.vo";
 
 export const AgeError = { FutureBirthdate: "age.future.birthdate" };
 
@@ -26,20 +26,23 @@ export class Age {
     return Age.fromNumber(AgeYearsConstraints.max);
   }
 
-  static fromBirthdateTimestamp(params: { birthdate: Timestamp; now: Timestamp }): Age {
-    if (params.birthdate.isAfter(params.now)) throw new Error(AgeError.FutureBirthdate);
+  static fromBirthdate(params: { birthdate: string; now: Timestamp }): Age {
+    const birthdate = Temporal.Instant.from(params.birthdate);
 
-    const birthdate = params.birthdate.toPlainDateUTC();
-    const now = params.now.toPlainDateUTC();
+    if (Temporal.Instant.compare(birthdate, params.now.toInstant()) > 0) {
+      throw new Error(AgeError.FutureBirthdate);
+    }
 
-    return Age.fromNumber(birthdate.until(now, { largestUnit: "years" }).years);
+    const { years } = birthdate
+      .toZonedDateTimeISO("UTC")
+      .toPlainDate()
+      .until(params.now.toPlainDateUTC(), { largestUnit: "years" });
+
+    return Age.fromNumber(years);
   }
 
-  static fromBirthdate(params: { birthdate: string; now: Timestamp }): Age {
-    return Age.fromBirthdateTimestamp({
-      birthdate: Timestamp.fromString(params.birthdate),
-      now: params.now,
-    });
+  static fromBirthdateTimestamp(params: { birthdate: Timestamp; now: Timestamp }): Age {
+    return Age.fromBirthdate({ birthdate: params.birthdate.toInstant().toString(), now: params.now });
   }
 
   get(): AgeYearsType {
