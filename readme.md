@@ -68,6 +68,8 @@ src/
 ├── mimes.ts
 ├── minute-value.vo.ts
 ├── minute.vo.ts
+├── money-amount.vo.ts
+├── money.vo.ts
 ├── month-iso-id.vo.ts
 ├── month.vo.ts
 ├── multiplication-factor.vo.ts

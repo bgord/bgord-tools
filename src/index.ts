@@ -42,6 +42,8 @@ export * from "./mime-value.vo";
 export * from "./mimes";
 export * from "./minute.vo";
 export * from "./minute-value.vo";
+export * from "./money.vo";
+export * from "./money-amount.vo";
 export * from "./month.vo";
 export * from "./month-iso-id.vo";
 export * from "./multiplication-factor.vo";
