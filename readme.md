@@ -24,8 +24,6 @@ Run the tests
 
 ```
 src/
-├── age-years.vo.ts
-├── age.vo.ts
 ├── api-key.vo.ts
 ├── basename.vo.ts
 ├── batch.ts
