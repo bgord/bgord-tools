@@ -34,8 +34,6 @@ src/
 ├── deep-clone-with.ts
 ├── directory-path-absolute.vo.ts
 ├── directory-path-relative.vo.ts
-├── distance-value.vo.ts
-├── distance.vo.ts
 ├── division-factor.vo.ts
 ├── duration-ms.vo.ts
 ├── duration.service.ts
